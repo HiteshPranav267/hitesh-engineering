@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import Room, { type Scene } from "@/components/room/Room";
 import { shelfLayout, type Waveform } from "@/components/room/art";
-import { getExperience, getNotes, getProjects } from "@/lib/content";
+import { getExperience, getNotes, getProfile, getProjects } from "@/lib/content";
+import { preview } from "@/lib/preview";
 import scene from "@/content/scene.json";
 import wave from "@/content/room/waveform.json";
 
-export const metadata: Metadata = { title: { absolute: "Hitesh Pranav Reddy" } };
+export const metadata = preview({ description: getProfile().status, path: "" });
 
 export default function RoomPage() {
     const entries = getExperience();

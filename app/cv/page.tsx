@@ -1,11 +1,15 @@
-import type { Metadata } from "next";
 import localFont from "next/font/local";
 import BackLink from "@/components/BackLink";
 import PrintButton from "@/components/PrintButton";
 import { formatRange, getExperience, getProfile, getProjects, getSkills } from "@/lib/content";
+import { preview } from "@/lib/preview";
 import { asset } from "@/lib/site";
 
-export const metadata: Metadata = { title: "CV" };
+export const metadata = preview({
+    title: "CV",
+    description: "Education, projects, experience and skills, with a PDF to download.",
+    path: "cv/",
+});
 
 // Computer Modern (CMU Serif, OFL) for the printed CV only; the screen keeps the site font.
 const cm = localFont({

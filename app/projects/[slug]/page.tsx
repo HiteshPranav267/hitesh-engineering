@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BackLink from "@/components/BackLink";
 import Mdx from "@/components/Mdx";
-import { getProjects, GROUP_TITLES } from "@/lib/content";
+import { getProjects, getRepos, GROUP_TITLES } from "@/lib/content";
+import { preview } from "@/lib/preview";
 import { asset } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -16,7 +17,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
     const p = pages().find((x) => x.slug === slug);
-    return { title: p?.title ?? "Project" };
+    const repo = getRepos().find((r) => r.url === p?.repo);
+    if (!p) return { title: "Project" };
+    return preview({
+        title: p.title,
+        description: repo?.description || p.scope || GROUP_TITLES[p.group],
+        path: `projects/${p.slug}/`,
+        card: `project-${p.slug}`,
+    });
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {

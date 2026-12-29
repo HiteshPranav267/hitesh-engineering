@@ -1,9 +1,13 @@
-import type { Metadata } from "next";
 import BackLink from "@/components/BackLink";
 import ProjectEntry, { ArchiveLine } from "@/components/ProjectEntry";
 import { projectsByGroup } from "@/lib/content";
+import { preview } from "@/lib/preview";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata = preview({
+    title: "Projects",
+    description: "RTL design and verification, hardware tools, and ML projects.",
+    path: "projects/",
+});
 
 export default function ProjectsPage() {
     return (

@@ -1,10 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import BackLink from "@/components/BackLink";
 import LibraryList from "@/components/LibraryList";
 import { getLibrary } from "@/lib/content";
+import { preview } from "@/lib/preview";
 
-export const metadata: Metadata = { title: "Library" };
+export const metadata = preview({
+    title: "Library",
+    description: "Notes, slides, question banks, code and study sites for ECE at PES University.",
+    path: "library/",
+});
 
 export default function LibraryPage() {
     const items = getLibrary();

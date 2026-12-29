@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { replaceUrl, safeStorage, setStorage, useBrowserValue, useLocation } from "@/lib/browser";
 import type { NoteFile } from "@/lib/content";
 import { openPdf, type PdfDoc } from "@/lib/pdf";
+import { setDone, topicKey, useDone } from "@/lib/progress";
 import { NOTES_PDF_BASE } from "@/lib/site";
 
 const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
@@ -16,7 +18,7 @@ function parseLocation(loc: string): { unit: string | null; page: number } {
 }
 
 /** One page of the scroll. Draws itself only while near the viewport, and frees the canvas when it scrolls away. */
-function Page({ doc, n, width, ratio, root }: { doc: PdfDoc; n: number; width: number; ratio: number; root: RefObject<HTMLDivElement | null> }) {
+function Page({ doc, n, width, ratio, root, onSize }: { doc: PdfDoc; n: number; width: number; ratio: number; root: RefObject<HTMLDivElement | null>; onSize: () => void }) {
     const box = useRef<HTMLDivElement>(null);
     const canvas = useRef<HTMLCanvasElement>(null);
     const [near, setNear] = useState(false);
@@ -58,6 +60,11 @@ function Page({ doc, n, width, ratio, root }: { doc: PdfDoc; n: number; width: n
         };
     }, [doc, n, width, near]);
 
+    // The real height replaces the guess once the page is read, which moves the pages below it.
+    useLayoutEffect(() => {
+        if (own !== null) onSize();
+    }, [own, onSize]);
+
     return (
         <div ref={box} className="pdf-page" data-page={n} style={{ width, height: Math.round(width * (own ?? ratio)) }}>
             <canvas ref={canvas} aria-label={`Page ${n}`} />
@@ -76,6 +83,8 @@ export default function NotesReader({ files }: { files: NoteFile[] }) {
     const ratio = loaded?.url === url ? (loaded.ratio ?? Math.SQRT2) : Math.SQRT2;
     const error = loaded?.url === url ? loaded.error : undefined;
     const total = doc?.numPages ?? file.pages;
+    const done = useDone();
+    const doneHere = file.topics.filter((t) => topicKey(file.stem, t.name) in done).length;
 
     const scroller = useRef<HTMLDivElement>(null);
     const [fit, setFit] = useState(0);
@@ -83,6 +92,7 @@ export default function NotesReader({ files }: { files: NoteFile[] }) {
     const [current, setCurrent] = useState(1);
     const width = Math.floor(fit * zoom);
     const keep = useRef<number | null>(null); // scroll fraction to restore after a zoom
+    const hold = useRef<number | null>(null); // page to stay on while the pages around it get their real heights
     const jumped = useRef<string | null>(null); // the PDF whose starting page has been scrolled to
 
     useEffect(() => {
@@ -114,7 +124,12 @@ export default function NotesReader({ files }: { files: NoteFile[] }) {
         const box = scroller.current;
         const el = box?.querySelector<HTMLElement>(`[data-page="${n}"]`);
         if (box && el) box.scrollTop = el.offsetTop - PAD;
+        hold.current = n;
     }, []);
+    const stay = useCallback(() => {
+        if (hold.current !== null) scrollToPage(hold.current);
+    }, [scrollToPage]);
+    const release = () => (hold.current = null);
 
     const go = useCallback(
         (n: number) => {
@@ -136,11 +151,12 @@ export default function NotesReader({ files }: { files: NoteFile[] }) {
     // Keep the same place in the document across a zoom.
     useLayoutEffect(() => {
         const box = scroller.current;
-        if (!box || keep.current === null) return;
+        if (!box) return;
+        if (keep.current === null) return stay();
         box.scrollTop = keep.current * box.scrollHeight;
         box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
         keep.current = null;
-    }, [width]);
+    }, [width, stay]);
 
     const onScroll = () => {
         const box = scroller.current;
@@ -175,6 +191,7 @@ export default function NotesReader({ files }: { files: NoteFile[] }) {
 
     const setZoomKeep = (z: number) => {
         const box = scroller.current;
+        release();
         if (box) keep.current = box.scrollTop / box.scrollHeight;
         setZoom(z);
     };
@@ -184,6 +201,7 @@ export default function NotesReader({ files }: { files: NoteFile[] }) {
     };
     const pickFile = (i: number) => {
         setCurrent(1);
+        release();
         if (scroller.current) scroller.current.scrollTop = 0;
         replaceUrl(`?u=${files[i].stem}#p1`);
     };
@@ -246,12 +264,16 @@ export default function NotesReader({ files }: { files: NoteFile[] }) {
                     tabIndex={0}
                     aria-label={`${file.unit}, ${total} pages`}
                     onScroll={onScroll}
+                    onWheel={release}
+                    onTouchMove={release}
+                    onPointerDown={release}
+                    onKeyDown={release}
                 >
                     {error ? (
                         <p className="pdf-error">{error}</p>
                     ) : doc && width ? (
                         Array.from({ length: doc.numPages }, (_, i) => (
-                            <Page key={`${url}-${i}`} doc={doc} n={i + 1} width={width} ratio={ratio} root={scroller} />
+                            <Page key={`${url}-${i}`} doc={doc} n={i + 1} width={width} ratio={ratio} root={scroller} onSize={stay} />
                         ))
                     ) : (
                         <p className="pdf-error">Loading…</p>
@@ -259,23 +281,33 @@ export default function NotesReader({ files }: { files: NoteFile[] }) {
                 </div>
                 {file.topics.length > 0 && (
                     <div className="topic-index">
-                        <p className="meta">Topics in this unit</p>
-                        <ol>
+                        <p className="meta">
+                            Topics in this unit: {doneHere} of {file.topics.length} done. <Link href="/log/">Learning log</Link>
+                        </p>
+                        <ul className="topic-ticks">
                             {file.topics.map((t) => (
                                 <li key={`${t.name}-${t.page}`}>
-                                    <a
-                                        href={`?u=${file.stem}#p${t.page}`}
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            go(t.page);
-                                        }}
-                                    >
-                                        {t.name}
-                                    </a>{" "}
-                                    <span className="meta">p. {t.page}</span>
+                                    <input
+                                        type="checkbox"
+                                        checked={topicKey(file.stem, t.name) in done}
+                                        onChange={(e) => setDone([topicKey(file.stem, t.name)], e.target.checked)}
+                                        aria-label={`Done: ${t.name}`}
+                                    />
+                                    <span>
+                                        <a
+                                            href={`?u=${file.stem}#p${t.page}`}
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                go(t.page);
+                                            }}
+                                        >
+                                            {t.name}
+                                        </a>{" "}
+                                        <span className="meta">p. {t.page}</span>
+                                    </span>
                                 </li>
                             ))}
-                        </ol>
+                        </ul>
                     </div>
                 )}
             </div>

@@ -1,8 +1,12 @@
-import type { Metadata } from "next";
 import BackLink from "@/components/BackLink";
 import { formatRange, getExperience } from "@/lib/content";
+import { preview } from "@/lib/preview";
 
-export const metadata: Metadata = { title: "Experience" };
+export const metadata = preview({
+    title: "Experience",
+    description: "Internships, lab work and teaching, with dates.",
+    path: "experience/",
+});
 
 export default function ExperiencePage() {
     return (

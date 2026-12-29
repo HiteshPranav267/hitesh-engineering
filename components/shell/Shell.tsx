@@ -7,6 +7,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { findEgg } from "@/lib/eggs";
+import { asset } from "@/lib/site";
 import "./shell.css";
 
 export interface ShellProject {
@@ -23,6 +24,7 @@ export const PLACES: { name: string; dir: boolean; target: string }[] = [
     { name: "notes", dir: true, target: "/notes/" },
     { name: "library", dir: true, target: "/library/" },
     { name: "experience", dir: true, target: "/experience/" },
+    { name: "log", dir: true, target: "/log/" },
     { name: "github", dir: true, target: "/github/" },
     { name: "cv.pdf", dir: false, target: "/cv/" },
     { name: "contact", dir: false, target: "/contact/" },
@@ -44,7 +46,7 @@ const RESUME: [string, string][] = [
     ["focus", "RTL design & verification · SystemVerilog · TCL"],
 ];
 
-const COMMANDS = ["help", "ls", "cd", "open", "cat", "neofetch", "whoami", "pwd", "date", "uname", "echo", "history", "clear", "vivado", "sudo", "exit"];
+const COMMANDS = ["help", "ls", "cd", "open", "cat", "neofetch", "whoami", "pwd", "date", "uname", "echo", "history", "clear", "git", "vivado", "sudo", "exit"];
 
 export function Prompt() {
     return (
@@ -102,6 +104,42 @@ export function Neofetch() {
             </div>
         </div>
     );
+}
+
+interface RepoLog {
+    repo: string;
+    url: string;
+    commits: { sha: string; date: string; message: string }[];
+}
+
+const GIT_DATE = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", year: "numeric" });
+
+/** `git log`: the newest commits across the portfolio repos, or in one of them. */
+async function gitLog(repo: string): Promise<ReactNode[]> {
+    let logs: RepoLog[];
+    try {
+        const res = await fetch(asset("commits.json"));
+        if (!res.ok) throw new Error();
+        logs = await res.json();
+    } catch {
+        return ["fatal: unable to access the commits. try open github"];
+    }
+    if (repo && !logs.some((l) => l.repo === repo))
+        return [`fatal: ambiguous argument '${repo}': unknown project`, <span key="names" className="sh-dim">try one of: {logs.map((l) => l.repo).join(", ")}</span>];
+    const rows = logs
+        .filter((l) => !repo || l.repo === repo)
+        .flatMap((l) => l.commits.map((c) => ({ ...c, repo: l.repo, url: `${l.url}/commit/${c.sha}` })))
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 10);
+    if (!rows.length) return ["no commits to show right now. try open github"];
+    return rows.map((c) => (
+        <div key={c.repo + c.sha} className="sh-commit">
+            <a href={c.url} target="_blank" rel="noopener">
+                {c.sha}
+            </a>{" "}
+            <span className="sh-dim">{GIT_DATE.format(new Date(c.date))}</span> {!repo && <span className="sh-dir">{c.repo}</span>} {c.message}
+        </div>
+    ));
 }
 
 interface ShellProps {
@@ -177,6 +215,7 @@ export default function Shell({ projects, active, greeting, onOpen, onClose, int
                             ["open <name>", "go there"],
                             ["cat about.txt", "the short version"],
                             ["cat resume", "the slightly longer version"],
+                            ["git log [project]", "my latest commits"],
                             ["neofetch", "this machine"],
                             ["vivado", "run synthesis"],
                             ["sudo hire hitesh", "you know what to do"],
@@ -252,6 +291,18 @@ export default function Shell({ projects, active, greeting, onOpen, onClose, int
                 else if (resolve(arg)) say(`cat: ${arg}: try open ${arg}`);
                 else say(`cat: ${arg}: No such file or directory`);
                 break;
+            case "git": {
+                const [sub, ...rest] = args;
+                if (sub === "log") {
+                    const repo = rest.find((a) => !a.startsWith("-") && !/^\d+$/.test(a)) ?? "";
+                    gitLog(repo.replace(/^projects\//, "").replace(/\/$/, "")).then((nodes) => setLines((l) => [...l, ...nodes.map((node) => ({ kind: "out" as const, node }))]));
+                } else if (sub === "status") {
+                    say("On branch main");
+                    say("nothing to commit, working tree clean");
+                } else if (!sub) say("usage: git log [project]");
+                else say(`git: '${sub}' is not available here. try git log`);
+                break;
+            }
             case "neofetch":
             case "fastfetch":
                 say(<Neofetch />);

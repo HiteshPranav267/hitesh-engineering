@@ -21,7 +21,6 @@ export const metadata: Metadata = {
     title: { default: profile.short_name, template: `%s — ${profile.short_name}` },
     description: profile.status,
     authors: [{ name: profile.name }],
-    openGraph: { title: profile.short_name, description: profile.status, url: SITE_URL, type: "website" },
     verification: { google: "jLd95OrsDzo_uik_gs_23P9WohEKStyvcoRGeDjLIG4" },
     icons: { icon: "/hitesh-engineering/favicon.png?v=2" },
 };

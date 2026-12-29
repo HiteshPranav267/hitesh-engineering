@@ -1,9 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import BackLink from "@/components/BackLink";
 import { formatDay, getProfile, getProjects, getRepos, type Repo } from "@/lib/content";
+import { preview } from "@/lib/preview";
 
-export const metadata: Metadata = { title: "GitHub projects" };
+export const metadata = preview({
+    title: "GitHub projects",
+    description: "Chip design, hardware tools and software from my GitHub, latest commit first.",
+    path: "github/",
+});
 
 const GROUPS: { key: Repo["group"]; title: string }[] = [
     { key: "rtl", title: "RTL design & verification" },

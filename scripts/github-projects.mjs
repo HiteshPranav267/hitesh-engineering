@@ -1,5 +1,5 @@
 // Reads the public repos tagged with a portfolio-* topic and writes content/github.json,
-// which the /github/ page is built from. The deploy workflow runs it on every push and nightly;
+// which the /github/ page and `git log` in the terminal are built from. The deploy workflow runs it on every push and nightly;
 // the committed copy is what local builds use, and the fallback when GitHub can't be reached.
 // Usage: npm run github:sync   (GITHUB_TOKEN is optional and only raises the rate limit)
 import fs from "node:fs";
@@ -7,6 +7,7 @@ import fs from "node:fs";
 const USER = "HiteshPranav267";
 const OUT = "content/github.json";
 const GROUPS = { "portfolio-rtl": "rtl", "portfolio-tools": "tools", "portfolio-software": "software" };
+const LOG = 10; // commits kept per repo, for `git log` in the site's terminal
 const HDL = ["SystemVerilog", "Verilog", "VHDL"];
 const SKIP = ["HTML", "CSS", "Shell", "Batchfile", "Makefile", "Dockerfile", "Starlark"];
 
@@ -47,7 +48,7 @@ function docLabel(file, repo) {
 async function describe(r, group) {
     const [languages, commits, docs] = await Promise.all([
         api(`/repos/${r.full_name}/languages`),
-        api(`/repos/${r.full_name}/commits?per_page=1`),
+        api(`/repos/${r.full_name}/commits?per_page=${LOG}`),
         api(`/repos/${r.full_name}/contents/docs`, { optional: true }),
     ]);
     return {
@@ -58,6 +59,7 @@ async function describe(r, group) {
         homepage: r.homepage || null,
         languages: topLanguages(languages),
         updated: commits[0].commit.committer.date,
+        commits: commits.map((c) => ({ sha: c.sha.slice(0, 7), date: c.commit.committer.date, message: c.commit.message.split("\n")[0] })),
         docs: (Array.isArray(docs) ? docs : [])
             .filter((d) => d.type === "file" && /\.(md|pdf)$/i.test(d.name))
             .map((d) => ({ label: docLabel(d.name, r.name), url: d.html_url })),

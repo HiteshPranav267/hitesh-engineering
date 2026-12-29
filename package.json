@@ -7,12 +7,12 @@
     "predev": "node scripts/copy-vendor.mjs",
     "build": "next build",
     "prebuild": "node scripts/copy-vendor.mjs",
-    "postbuild": "pagefind --site out",
     "serve": "node scripts/serve-out.mjs",
     "lint": "eslint",
     "notes:build": "python scripts/notes/build.py",
     "github:sync": "node scripts/github-projects.mjs",
-    "cv:pdf": "node scripts/cv-pdf.mjs"
+    "cv:pdf": "node scripts/cv-pdf.mjs",
+    "previews": "node scripts/previews.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
@@ -31,7 +31,6 @@
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
-    "pagefind": "^1.4.0",
     "typescript": "^5"
   }
 }

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import ProjectEntry from "@/components/ProjectEntry";
 import { formatRange, getExperience, getProfile, projectsByGroup } from "@/lib/content";
+import { preview } from "@/lib/preview";
+
+export const metadata = preview({ description: getProfile().status, path: "list/" });
 
 export default function Home() {
     const profile = getProfile();

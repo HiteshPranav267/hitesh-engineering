@@ -1,8 +1,12 @@
-import type { Metadata } from "next";
 import BackLink from "@/components/BackLink";
 import { getProfile } from "@/lib/content";
+import { preview } from "@/lib/preview";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata = preview({
+    title: "Contact",
+    description: "Email, GitHub and LinkedIn.",
+    path: "contact/",
+});
 
 export default function ContactPage() {
     const p = getProfile();

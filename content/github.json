@@ -1,6 +1,84 @@
 {
   "repos": [
     {
+      "name": "pcbsense",
+      "group": "tools",
+      "description": "Offline KiCad board reviewer that finds fast signals crossing ground-plane gaps and explains the fix",
+      "url": "https://github.com/HiteshPranav267/pcbsense",
+      "homepage": "https://hiteshpranav267.github.io/pcbsense/",
+      "languages": [
+        "Python",
+        "JavaScript"
+      ],
+      "updated": "2026-12-29T10:18:17Z",
+      "commits": [
+        {
+          "sha": "3984e39",
+          "date": "2026-12-29T10:18:17Z",
+          "message": "Explain the 3D view in the README, notes and manual"
+        },
+        {
+          "sha": "dc8f551",
+          "date": "2026-12-29T10:18:16Z",
+          "message": "Show the board in 3D, with layers that can be pulled apart"
+        },
+        {
+          "sha": "b12f805",
+          "date": "2026-12-29T09:45:55Z",
+          "message": "Explain the capacitor check in the page, report, manual and docs"
+        },
+        {
+          "sha": "112100f",
+          "date": "2026-12-29T09:31:22Z",
+          "message": "Check that every supply pin has a capacitor close by"
+        },
+        {
+          "sha": "f993e3f",
+          "date": "2026-12-29T09:08:20Z",
+          "message": "Docs for the power check: README, notes, validation, manual and status"
+        },
+        {
+          "sha": "376b42d",
+          "date": "2026-12-29T09:02:36Z",
+          "message": "Power check: track width and voltage drop from the currents the user gives"
+        },
+        {
+          "sha": "0bd0dd8",
+          "date": "2026-12-29T01:58:11Z",
+          "message": "README: how to use the live page, step by step"
+        },
+        {
+          "sha": "363f96f",
+          "date": "2026-12-29T01:48:22Z",
+          "message": "Shorten a line in the screenshot script"
+        },
+        {
+          "sha": "0ad870c",
+          "date": "2026-12-29T01:46:29Z",
+          "message": "Manual: chapter on the interactive page. README, notes and status updated"
+        },
+        {
+          "sha": "321bfd0",
+          "date": "2026-12-29T01:44:31Z",
+          "message": "Add an interactive page: watch the return current, try repairs, mark fast nets"
+        }
+      ],
+      "docs": [
+        {
+          "label": "User manual",
+          "url": "https://github.com/HiteshPranav267/pcbsense/blob/main/docs/PCBSense_User_Manual.pdf"
+        },
+        {
+          "label": "Design notes",
+          "url": "https://github.com/HiteshPranav267/pcbsense/blob/main/docs/notes.md"
+        },
+        {
+          "label": "Validation",
+          "url": "https://github.com/HiteshPranav267/pcbsense/blob/main/docs/validation.md"
+        }
+      ]
+    },
+    {
       "name": "metro-interlock",
       "group": "rtl",
       "description": "Small railway interlocking in SystemVerilog, with its safety rules formally proved and a page that replays the trains",
@@ -12,6 +90,58 @@
         "Rust"
       ],
       "updated": "2026-12-29T02:10:08Z",
+      "commits": [
+        {
+          "sha": "392f196",
+          "date": "2026-12-29T02:10:08Z",
+          "message": "README: how to use the page, the manual and the live model checks. Notes for stage 8"
+        },
+        {
+          "sha": "cdee26a",
+          "date": "2026-12-29T02:10:08Z",
+          "message": "Add the manual, with its Typst sources and screenshot script"
+        },
+        {
+          "sha": "310d9b3",
+          "date": "2026-12-29T02:10:07Z",
+          "message": "Keep the clash badge off the block names"
+        },
+        {
+          "sha": "50e2391",
+          "date": "2026-12-29T01:58:52Z",
+          "message": "Give the page a tab icon and refresh its pictures"
+        },
+        {
+          "sha": "4dfd2af",
+          "date": "2026-12-29T01:50:52Z",
+          "message": "Rebuild the page: run the signals yourself, with a guided tour and three controllers that can crash"
+        },
+        {
+          "sha": "2736c26",
+          "date": "2026-12-29T01:34:42Z",
+          "message": "Add a live Rust model of the railway and compare it with the SystemVerilog"
+        },
+        {
+          "sha": "5d81633",
+          "date": "2026-12-24T22:58:24Z",
+          "message": "Publish the page with GitHub Pages"
+        },
+        {
+          "sha": "e524004",
+          "date": "2026-12-24T16:25:09Z",
+          "message": "Settle the layout choices, drop the 'not yet confirmed' stamp, retake the screenshot"
+        },
+        {
+          "sha": "49df198",
+          "date": "2026-12-23T11:03:59Z",
+          "message": "Add stage 7 notes and the panel image"
+        },
+        {
+          "sha": "c534229",
+          "date": "2026-12-23T11:03:22Z",
+          "message": "Stage 7: README, GIF, counterexample waveform and notes"
+        }
+      ],
       "docs": [
         {
           "label": "Manual",
@@ -32,32 +162,6 @@
       ]
     },
     {
-      "name": "pcbsense",
-      "group": "tools",
-      "description": "Offline KiCad board reviewer that finds fast signals crossing ground-plane gaps and explains the fix",
-      "url": "https://github.com/HiteshPranav267/pcbsense",
-      "homepage": "https://hiteshpranav267.github.io/pcbsense/",
-      "languages": [
-        "Python",
-        "JavaScript"
-      ],
-      "updated": "2026-12-29T01:58:11Z",
-      "docs": [
-        {
-          "label": "User manual",
-          "url": "https://github.com/HiteshPranav267/pcbsense/blob/main/docs/PCBSense_User_Manual.pdf"
-        },
-        {
-          "label": "Design notes",
-          "url": "https://github.com/HiteshPranav267/pcbsense/blob/main/docs/notes.md"
-        },
-        {
-          "label": "Validation",
-          "url": "https://github.com/HiteshPranav267/pcbsense/blob/main/docs/validation.md"
-        }
-      ]
-    },
-    {
       "name": "pokemon-damage-chip",
       "group": "rtl",
       "description": "The Gen 1 damage formula as a digital block, from Rust model to finished SKY130 layout, in a small and a fast version. Unofficial fan project",
@@ -69,6 +173,58 @@
         "Rust"
       ],
       "updated": "2026-12-29T01:58:08Z",
+      "commits": [
+        {
+          "sha": "3ed2d36",
+          "date": "2026-12-29T01:58:08Z",
+          "message": "README: how to use the live page, step by step"
+        },
+        {
+          "sha": "833744b",
+          "date": "2026-12-29T01:48:05Z",
+          "message": "Treat PDF files as binary"
+        },
+        {
+          "sha": "26b7c13",
+          "date": "2026-12-29T01:47:59Z",
+          "message": "README, notes and status for the new page and manual"
+        },
+        {
+          "sha": "adaceb3",
+          "date": "2026-12-29T01:47:58Z",
+          "message": "Add the manual: a 29-page guide with its sources"
+        },
+        {
+          "sha": "27c99a4",
+          "date": "2026-12-29T01:38:10Z",
+          "message": "Rebuild the page as a battle you can take apart, with missions"
+        },
+        {
+          "sha": "cd3b2bc",
+          "date": "2026-12-29T01:38:09Z",
+          "message": "Model: damage without rounding and answers per cycle, for the new page"
+        },
+        {
+          "sha": "b21d68c",
+          "date": "2026-12-24T22:58:24Z",
+          "message": "Publish the page with GitHub Pages"
+        },
+        {
+          "sha": "b960769",
+          "date": "2026-12-24T16:25:09Z",
+          "message": "Record the design choices as settled"
+        },
+        {
+          "sha": "4baacea",
+          "date": "2026-12-23T17:00:33Z",
+          "message": "Stages 5 to 7: both versions to GDS, reports, notes and README"
+        },
+        {
+          "sha": "0589791",
+          "date": "2026-12-23T16:19:54Z",
+          "message": "Flow: more hold buffers, timing repair after routing, solid-colour layout pictures"
+        }
+      ],
       "docs": [
         {
           "label": "Manual",
@@ -92,6 +248,58 @@
         "Rust"
       ],
       "updated": "2026-12-29T01:58:05Z",
+      "commits": [
+        {
+          "sha": "dde215a",
+          "date": "2026-12-29T01:58:05Z",
+          "message": "README: how to use the live page, step by step"
+        },
+        {
+          "sha": "1c621cd",
+          "date": "2026-12-29T01:51:53Z",
+          "message": "Give the page a tab icon"
+        },
+        {
+          "sha": "f7dd610",
+          "date": "2026-12-29T01:49:21Z",
+          "message": "README, notes and status for the new page and the manual"
+        },
+        {
+          "sha": "6254f80",
+          "date": "2026-12-29T01:49:21Z",
+          "message": "Manual: Shootout at 3329, with its sources and build script"
+        },
+        {
+          "sha": "41e3ff7",
+          "date": "2026-12-29T01:49:21Z",
+          "message": "Page: keep the stopwatch readable once the calculators are up"
+        },
+        {
+          "sha": "7db48f5",
+          "date": "2026-12-29T01:37:30Z",
+          "message": "Page: a playable duel first, the deep parts behind tabs"
+        },
+        {
+          "sha": "8f54f81",
+          "date": "2026-12-29T01:28:14Z",
+          "message": "Model: the circuits as built for the race, and the planted bugs for the cheat game"
+        },
+        {
+          "sha": "a4f2c4e",
+          "date": "2026-12-24T22:58:24Z",
+          "message": "Publish the page with GitHub Pages"
+        },
+        {
+          "sha": "8ca838f",
+          "date": "2026-12-24T16:25:09Z",
+          "message": "Record the design choices as settled"
+        },
+        {
+          "sha": "670a269",
+          "date": "2026-12-24T16:18:29Z",
+          "message": "Stage 6: Barrett proved in Rattle for every 24-bit x"
+        }
+      ],
       "docs": [
         {
           "label": "Manual",
@@ -116,6 +324,58 @@
         "C++"
       ],
       "updated": "2026-12-29T01:58:02Z",
+      "commits": [
+        {
+          "sha": "563ca4f",
+          "date": "2026-12-29T01:58:02Z",
+          "message": "README: how to use the live page, step by step"
+        },
+        {
+          "sha": "1dfa376",
+          "date": "2026-12-29T01:48:25Z",
+          "message": "README, notes and status for the new page and the manual"
+        },
+        {
+          "sha": "23f3113",
+          "date": "2026-12-29T01:48:25Z",
+          "message": "Manual: a 28-page logbook, with the scripts that build it"
+        },
+        {
+          "sha": "ac6b038",
+          "date": "2026-12-29T01:48:24Z",
+          "message": "Model: draw the Mars strips and covers for the manual"
+        },
+        {
+          "sha": "62bff79",
+          "date": "2026-12-29T01:48:24Z",
+          "message": "Chip page: the clock slider moves the clock again"
+        },
+        {
+          "sha": "8fd706a",
+          "date": "2026-12-29T01:34:37Z",
+          "message": "New first page: receive a photo from Mars, repair it, damage it, open up a dot"
+        },
+        {
+          "sha": "97a97f4",
+          "date": "2026-12-29T01:34:37Z",
+          "message": "Model: follow single pixels through the channel, and paint damage"
+        },
+        {
+          "sha": "7bc7555",
+          "date": "2026-12-24T22:58:25Z",
+          "message": "Publish the page with GitHub Pages"
+        },
+        {
+          "sha": "6999140",
+          "date": "2026-12-24T16:04:17Z",
+          "message": "Stage 5: prove in Rattle that RM(1,3) repairs any one flipped bit"
+        },
+        {
+          "sha": "e925c7a",
+          "date": "2026-12-23T16:06:32Z",
+          "message": "Finish area and timing: clock limits, cost section on the page, stage 7 notes, README"
+        }
+      ],
       "docs": [
         {
           "label": "Manual",
@@ -139,6 +399,58 @@
         "JavaScript"
       ],
       "updated": "2026-12-29T01:57:59Z",
+      "commits": [
+        {
+          "sha": "5cf3d2b",
+          "date": "2026-12-29T01:57:59Z",
+          "message": "README: how to use the live page, step by step"
+        },
+        {
+          "sha": "3d0d73f",
+          "date": "2026-12-29T01:51:51Z",
+          "message": "Give the page a tab icon"
+        },
+        {
+          "sha": "a66bec8",
+          "date": "2026-12-29T01:45:18Z",
+          "message": "Mark PDFs as binary, so a checkout cannot change them"
+        },
+        {
+          "sha": "66e3bbf",
+          "date": "2026-12-29T01:45:10Z",
+          "message": "README, notes and status for the new page and the manual"
+        },
+        {
+          "sha": "6fa1992",
+          "date": "2026-12-29T01:45:10Z",
+          "message": "Manual: 28 pages, with its sources, covers and screenshots"
+        },
+        {
+          "sha": "d0bf1cf",
+          "date": "2026-12-29T01:35:12Z",
+          "message": "Page: a sky to play with, six missions, and tabs for the deeper parts"
+        },
+        {
+          "sha": "9617967",
+          "date": "2026-12-29T01:27:55Z",
+          "message": "Model: build callsign, altitude and speed messages, and a sky that sends them through the same radio"
+        },
+        {
+          "sha": "9b4eb56",
+          "date": "2026-12-24T22:58:24Z",
+          "message": "Publish the page with GitHub Pages"
+        },
+        {
+          "sha": "9dfcb08",
+          "date": "2026-12-24T16:25:09Z",
+          "message": "Record the design choices as settled"
+        },
+        {
+          "sha": "b3a7dda",
+          "date": "2026-12-23T11:07:44Z",
+          "message": "Stage 6: detection rate against noise, README and notes"
+        }
+      ],
       "docs": [
         {
           "label": "Manual",
@@ -161,6 +473,43 @@
         "Python"
       ],
       "updated": "2026-12-23T11:35:22Z",
+      "commits": [
+        {
+          "sha": "358ce60",
+          "date": "2026-12-23T11:35:22Z",
+          "message": "Put Yellow Line Control online at /game/"
+        },
+        {
+          "sha": "7ee3417",
+          "date": "2026-12-23T11:31:09Z",
+          "message": "Add Yellow Line Control, a metro controller game"
+        },
+        {
+          "sha": "25610dc",
+          "date": "2026-12-15T16:58:40Z",
+          "message": "Explainer: group the line lists by kind and mark what is new"
+        },
+        {
+          "sha": "8b92a76",
+          "date": "2026-12-15T16:56:20Z",
+          "message": "Trip page: compare today and all three networks side by side"
+        },
+        {
+          "sha": "dcee3a1",
+          "date": "2026-12-15T16:27:16Z",
+          "message": "Fix spike when drawing a ride that ends at a station the simplified path has no vertex for"
+        },
+        {
+          "sha": "fc1018c",
+          "date": "2026-12-15T13:43:17Z",
+          "message": "Crosstown links: Konanakunte extension, orbital loop, limited-stop buses"
+        },
+        {
+          "sha": "5652312",
+          "date": "2026-12-15T12:20:04Z",
+          "message": "Bengaluru transit simulator"
+        }
+      ],
       "docs": []
     }
   ]

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import YAML from "yaml";
+import type { TopicIndexSubject } from "@/lib/topics";
 
 const CONTENT = path.join(process.cwd(), "content");
 
@@ -81,6 +82,8 @@ export interface NoteFile {
 export interface NoteSubject {
     slug: string;
     subject: string;
+    /** Full course name, when `subject` is an abbreviation. */
+    name?: string;
     year: number;
     semester: number | null;
     department: string;
@@ -99,6 +102,8 @@ export interface Repo {
     languages: string[];
     updated: string;
     docs: { label: string; url: string }[];
+    /** Newest first. Older copies of github.json do not have it. */
+    commits?: { sha: string; date: string; message: string }[];
 }
 
 export interface LibraryItem {
@@ -147,6 +152,17 @@ export function getProjects(): Project[] {
         })
         .sort((a, b) => a.order - b.order);
 }
+
+/** Subjects, units and topics without the PDF details, for the notes search and the learning log. */
+export const getTopicIndex = (): TopicIndexSubject[] =>
+    getNotes().map((s) => ({
+        slug: s.slug,
+        subject: s.subject,
+        name: s.name,
+        year: s.year,
+        pages: s.pages,
+        units: s.files.map((f) => ({ stem: f.stem, unit: f.unit, topics: f.topics.map((x): [number, string] => [x.page, x.name]) })),
+    }));
 
 export const projectsByGroup = (group: Project["group"]) => getProjects().filter((p) => p.group === group);
 

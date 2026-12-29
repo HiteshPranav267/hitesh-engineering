@@ -8,7 +8,7 @@ import zlib from "node:zlib";
 const BASE = "/hitesh-engineering";
 const ROOT = path.resolve("out");
 const port = Number(process.argv[2] || 4173);
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".pdf": "application/pdf", ".woff2": "font/woff2", ".txt": "text/plain", ".xml": "application/xml", ".dzi": "application/xml", ".pagefind": "application/octet-stream", ".pf_meta": "application/octet-stream", ".pf_index": "application/octet-stream", ".pf_fragment": "application/octet-stream", ".mp3": "audio/mpeg" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".pdf": "application/pdf", ".woff2": "font/woff2", ".txt": "text/plain", ".xml": "application/xml", ".dzi": "application/xml", ".mp3": "audio/mpeg" };
 
 http.createServer((req, res) => {
     const url = decodeURIComponent((req.url || "/").split("?")[0]);

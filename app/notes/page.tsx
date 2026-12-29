@@ -1,17 +1,24 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import BackLink from "@/components/BackLink";
 import NotesSearch from "@/components/NotesSearch";
 import StudyTimer from "@/components/eggs/StudyTimer";
 import { getNotes } from "@/lib/content";
+import { preview } from "@/lib/preview";
 import { asset } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Notes" };
+const all = getNotes();
+
+export const metadata = preview({
+    title: "Handwritten notes",
+    description: `${all.reduce((n, s) => n + s.pages, 0).toLocaleString("en")} pages of ECE notes across ${all.length} subjects, searchable by topic.`,
+    path: "notes/",
+    card: "notes",
+});
 
 const YEARS: Record<number, string> = { 1: "First year", 2: "Second year", 3: "Third year", 4: "Fourth year" };
 
 export default function NotesPage() {
-    const subjects = getNotes();
+    const subjects = all;
     const years = [...new Set(subjects.map((s) => s.year))].sort();
     const total = subjects.reduce((n, s) => n + s.pages, 0);
     return (
@@ -19,7 +26,10 @@ export default function NotesPage() {
             <BackLink />
             <h1>Handwritten notes</h1>
             <p className="meta" style={{ marginTop: "0.6rem" }}>
-                {subjects.length} subjects · {total} pages · <Link href="/library/">Library: slides, question banks, PYQs and more</Link>
+                {subjects.length} subjects · {total.toLocaleString("en")} pages · <Link href="/library/">Library: slides, question banks, PYQs and more</Link>
+            </p>
+            <p className="meta">
+                <Link href="/log/">Learning log: tick off topics as you study</Link>
             </p>
             <p className="meta">
                 <span className="dept dept-SH" />
