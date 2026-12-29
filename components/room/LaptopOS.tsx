@@ -7,6 +7,7 @@
  */
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import LapGame, { type LapTimes } from "@/components/LapGame";
 import Shell, { Neofetch, PLACES, type Line, type ShellProject } from "@/components/shell/Shell";
 import { Trace, type Waveform } from "./art";
 import "./laptop-os.css";
@@ -24,15 +25,17 @@ interface Props {
     rect: ScreenRect;
     projects: OsProject[];
     wave: Waveform;
+    lap: LapTimes;
     onOpen: (target: string) => void;
     onClose: () => void;
 }
 
-type Ws = 1 | 2 | 3;
+type Ws = 1 | 2 | 3 | 4;
 const WORKSPACES: { n: Ws; name: string }[] = [
     { n: 1, name: "term" },
     { n: 2, name: "files" },
     { n: 3, name: "waves" },
+    { n: 4, name: "race" },
 ];
 
 const NATIVE = [316, 212]; // the drawn screen, used for the aspect ratio
@@ -164,7 +167,7 @@ function Waves({ wave }: { wave: Waveform }) {
 
 /* ---------------- the session ---------------- */
 
-export default function LaptopOS({ rect, projects, wave, onOpen, onClose }: Props) {
+export default function LaptopOS({ rect, projects, wave, lap, onOpen, onClose }: Props) {
     const [ws, setWs] = useState<Ws>(1);
     const clock = useClock();
     const root = useRef<HTMLDivElement>(null);
@@ -176,7 +179,7 @@ export default function LaptopOS({ rect, projects, wave, onOpen, onClose }: Prop
 
     const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
         if (e.key === "Escape") onClose();
-        else if (e.altKey && ["1", "2", "3"].includes(e.key)) {
+        else if (e.altKey && ["1", "2", "3", "4"].includes(e.key)) {
             e.preventDefault();
             setWs(Number(e.key) as Ws);
         }
@@ -223,6 +226,7 @@ export default function LaptopOS({ rect, projects, wave, onOpen, onClose }: Prop
                             intercept={(cmd, arg) => {
                                 if ((cmd === "cd" && arg.replace(/\/$/, "") === "projects") || ["files", "nautilus", "thunar", "ranger"].includes(cmd)) setWs(2);
                                 else if (cmd === "gtkwave" || cmd === "waves") setWs(3);
+                                else if (cmd === "race") setWs(4);
                                 else return false;
                                 return true;
                             }}
@@ -236,6 +240,12 @@ export default function LaptopOS({ rect, projects, wave, onOpen, onClose }: Prop
                         <div className="os-title">gtkwave — riscv.vcd</div>
                         <Waves wave={wave} />
                     </div>
+                    {ws === 4 && (
+                        <div className="os-win">
+                            <div className="os-title">race — one more lap</div>
+                            <LapGame times={lap} />
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

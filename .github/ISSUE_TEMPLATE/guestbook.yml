@@ -1,0 +1,17 @@
+name: Guestbook note
+description: Leave a note on the wall of my site
+title: "Guestbook"
+labels: [guestbook]
+body:
+  - type: textarea
+    id: note
+    attributes:
+      label: Your note
+      description: Up to 200 characters. I read each one before it goes up on the site.
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name to show
+      description: Leave it empty to use your GitHub username.

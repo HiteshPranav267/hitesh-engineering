@@ -212,9 +212,9 @@
         },
         {
             "id": "stickies",
-            "label": "Sticky notes — CV",
+            "label": "Sticky notes — about me",
             "kind": "link",
-            "target": "/cv/",
+            "target": "/about/",
             "layer": 0,
             "box": [
                 240,

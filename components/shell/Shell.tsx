@@ -25,6 +25,9 @@ export const PLACES: { name: string; dir: boolean; target: string }[] = [
     { name: "library", dir: true, target: "/library/" },
     { name: "experience", dir: true, target: "/experience/" },
     { name: "log", dir: true, target: "/log/" },
+    { name: "about", dir: true, target: "/about/" },
+    { name: "play", dir: true, target: "/play/" },
+    { name: "guestbook", dir: true, target: "/guestbook/" },
     { name: "github", dir: true, target: "/github/" },
     { name: "cv.pdf", dir: false, target: "/cv/" },
     { name: "contact", dir: false, target: "/contact/" },
@@ -46,7 +49,7 @@ const RESUME: [string, string][] = [
     ["focus", "RTL design & verification · SystemVerilog · TCL"],
 ];
 
-const COMMANDS = ["help", "ls", "cd", "open", "cat", "neofetch", "whoami", "pwd", "date", "uname", "echo", "history", "clear", "git", "vivado", "sudo", "exit"];
+const COMMANDS = ["help", "ls", "cd", "open", "cat", "neofetch", "whoami", "pwd", "date", "uname", "echo", "history", "clear", "git", "race", "vivado", "sudo", "exit"];
 
 export function Prompt() {
     return (
@@ -216,6 +219,7 @@ export default function Shell({ projects, active, greeting, onOpen, onClose, int
                             ["cat about.txt", "the short version"],
                             ["cat resume", "the slightly longer version"],
                             ["git log [project]", "my latest commits"],
+                            ["race", "set a lap time"],
                             ["neofetch", "this machine"],
                             ["vivado", "run synthesis"],
                             ["sudo hire hitesh", "you know what to do"],
@@ -303,6 +307,10 @@ export default function Shell({ projects, active, greeting, onOpen, onClose, int
                 else say(`git: '${sub}' is not available here. try git log`);
                 break;
             }
+            case "race":
+                say(<span className="sh-dim">warming up the tyres…</span>);
+                later(380, () => onOpen("/play/#lap"));
+                break;
             case "neofetch":
             case "fastfetch":
                 say(<Neofetch />);

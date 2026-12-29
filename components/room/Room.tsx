@@ -11,6 +11,7 @@ import { findEgg } from "@/lib/eggs";
 import { useIst } from "@/lib/ist";
 import { asset } from "@/lib/site";
 import { Calendar, Clock, DontOpen, FieldNotes, Lamp, Lanyards, Laptop, Mug, NightCoffee, Phone, Plane, Plant, Pokeball, Shelf, Speaker, Stickies, Tablet, Tray, WeekendNote, Window, type SpineGeom, type Waveform } from "./art";
+import type { LapTimes } from "@/components/LapGame";
 import LaptopOS, { type OsProject, type ScreenRect } from "./LaptopOS";
 import { Burnout, DarkRoom, Screensaver, type Rect } from "./Overlays";
 import { rollPokemon, spriteUrl } from "./pokemon";
@@ -52,6 +53,7 @@ interface Props {
     entries: ExperienceEntry[];
     now: string;
     stickies: string[][];
+    lap: LapTimes;
     cards: { title: string; sub: string; cls: string }[];
     projects: OsProject[];
 }
@@ -92,7 +94,7 @@ function boxFor(scene: Scene, spines: SpineGeom[], comp: Comp, id: string): [num
     return [p.x, p.y, o.box[0] * p.s, o.box[1] * p.s];
 }
 
-export default function Room({ scene, spines, wave, entries, now, stickies, cards, projects }: Props) {
+export default function Room({ scene, spines, wave, entries, now, stickies, cards, projects, lap }: Props) {
     const router = useRouter();
     const theme = useTheme();
     const ist = useIst();
@@ -721,11 +723,11 @@ export default function Room({ scene, spines, wave, entries, now, stickies, card
             </svg>
             <div ref={fade} className="room-fade" />
             {scene.music.src && <audio ref={audio} src={asset(scene.music.src)} loop preload="none" />}
-            {os && <LaptopOS rect={os} projects={projects} wave={wave} onOpen={leaveLaptop} onClose={closeLaptop} />}
+            {os && <LaptopOS rect={os} projects={projects} wave={wave} lap={lap} onOpen={leaveLaptop} onClose={closeLaptop} />}
             {darkRoom && <DarkRoom lamp={lampRect} />}
             {burn && <Burnout screen={burnScreen} onDone={endBurn} />}
             {saver && !os && !burn && <Screensaver onWake={wake} />}
-            <p className="room-hint">{os ? "Esc or ⏻ closes the laptop. Alt+1/2/3 switches workspaces." : "Click an object, or Tab through them. The lamp switches light and dark."}</p>
+            <p className="room-hint">{os ? "Esc or ⏻ closes the laptop. Alt+1 to 4 switches workspaces." : "Click an object, or Tab through them. The lamp switches light and dark."}</p>
         </div>
     );
 }

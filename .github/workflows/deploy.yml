@@ -4,11 +4,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  issues:
+    types: [labeled, unlabeled] # a guestbook note was approved or taken down
   schedule:
     - cron: "30 21 * * *" # 3 am IST, picks up new commits in the project repos
 
 permissions:
   contents: read
+  issues: read
   pages: write
   id-token: write
 
@@ -18,6 +21,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'issues' || github.event.label.name == 'guestbook-ok'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -36,6 +40,12 @@ jobs:
       - name: Fetch project repos
         run: npm run github:sync
         continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # If this fails the build stops, so the live site keeps its notes instead of losing them.
+      - name: Fetch guestbook notes
+        run: npm run guestbook:sync
         env:
           GITHUB_TOKEN: ${{ github.token }}
 

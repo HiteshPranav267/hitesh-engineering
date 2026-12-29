@@ -1,0 +1,3 @@
+lap:
+  mine: null      # Hitesh's best lap in seconds, e.g. 33.41. Until it is set, the test driver's time is the target.
+  driver: 39.62   # a careful scripted driver on this track

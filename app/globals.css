@@ -21,6 +21,7 @@
     --rule: #d9d2c4;
     --accent: var(--brick);
     --surface: #f3eee3;
+    --sky: #c4d3d4;
     color-scheme: light;
 }
 
@@ -38,6 +39,7 @@
     --rule: #2c3445;
     --accent: #d8735a;
     --surface: #1a2130;
+    --sky: #4a5a75;
     color-scheme: dark;
 }
 
@@ -342,6 +344,269 @@ main.page {
 
 .figure figcaption {
     margin-top: 0.4rem;
+}
+
+/* about: a pinboard */
+
+.pinboard {
+    list-style: none;
+    margin: 2.2rem 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 2rem 1.6rem;
+}
+
+.pinboard li {
+    position: relative;
+    padding: 0.8rem 0.8rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+}
+
+.pinboard li::before {
+    content: "";
+    position: absolute;
+    top: -0.45rem;
+    left: 50%;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 2px 0 rgb(0 0 0 / 0.25);
+}
+
+.pinboard li:nth-child(3n + 1) {
+    rotate: -1.2deg;
+}
+
+.pinboard li:nth-child(3n + 2) {
+    rotate: 0.8deg;
+    translate: 0 0.8rem;
+}
+
+.pinboard li:nth-child(even)::before {
+    background: var(--teal);
+}
+
+.pinboard h2 {
+    margin: 0.8rem 0 0.2rem;
+    font-size: 1.25rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--fg);
+    border: 0;
+}
+
+.pinboard p {
+    margin: 0.2rem 0 0;
+}
+
+.pin-picture {
+    aspect-ratio: 16 / 9;
+    background: var(--sky);
+}
+
+.pin-picture svg,
+.pin-picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* guestbook */
+
+.wall {
+    list-style: none;
+    margin: 2rem 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 1.4rem;
+}
+
+.wall li {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.8rem;
+    min-height: 11rem;
+    padding: 1.4rem 1rem 0.8rem;
+    background: #eebd6f;
+    color: #24262b;
+    overflow-wrap: anywhere;
+}
+
+.wall li:nth-child(3n + 2) {
+    background: #fbf8f1;
+    rotate: 1.2deg;
+}
+
+.wall li:nth-child(3n) {
+    background: #9dbdb9;
+    rotate: -1deg;
+}
+
+.wall p {
+    margin: 0;
+}
+
+.wall .meta {
+    color: #3b3a37;
+}
+
+/* games */
+
+.commute {
+    margin: 1rem 0;
+}
+
+.commute svg {
+    display: block;
+    width: 100%;
+    max-height: 24rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+}
+
+@media (min-width: 48rem) {
+    .commute:has(svg) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.6rem;
+        min-height: 27rem;
+        align-items: start;
+    }
+}
+
+.commute polyline {
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+}
+
+.commute-hop {
+    stroke: var(--fg);
+    stroke-width: 1.4;
+    stroke-dasharray: 4 4;
+}
+
+.commute-pin {
+    fill: var(--accent);
+    stroke: var(--bg);
+    stroke-width: 1.5;
+}
+
+.commute text {
+    fill: var(--fg);
+    font-size: 12px;
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: 4px;
+}
+
+.commute h3 {
+    margin: 0.2rem 0;
+    font-size: 1.4rem;
+}
+
+.commute-ways {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+}
+
+.commute-ways [aria-pressed="true"] {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+}
+
+.commute-bars {
+    margin: 0.6rem 0;
+}
+
+.commute-bars > div {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    align-items: center;
+}
+
+.commute-bars dd {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.commute-bars .bar {
+    height: 0.8rem;
+    background: var(--rule);
+}
+
+.commute-bars .best {
+    background: var(--accent);
+}
+
+.commute-how {
+    font-size: 0.95rem;
+}
+
+.commute-how summary {
+    cursor: pointer;
+}
+
+.lap-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.4rem;
+    padding: 0.4rem 0;
+}
+
+.lap-clock {
+    display: inline-block;
+    min-width: 3.2em;
+}
+
+.lap-stage {
+    position: relative;
+}
+
+.lap-stage canvas {
+    display: block;
+    width: 100%;
+}
+
+.lap-start {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    padding: 0.5rem 1.4rem;
+    font-size: 1.1rem;
+}
+
+.lap-help {
+    margin: 0.5rem 0 0;
+}
+
+.lap-pads {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+}
+
+.lap-pads button {
+    padding: 1.4rem 0.6rem;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 /* chip layout viewer */

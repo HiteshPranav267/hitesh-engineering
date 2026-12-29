@@ -11,6 +11,7 @@
     "lint": "eslint",
     "notes:build": "python scripts/notes/build.py",
     "github:sync": "node scripts/github-projects.mjs",
+    "guestbook:sync": "node scripts/guestbook.mjs",
     "cv:pdf": "node scripts/cv-pdf.mjs",
     "previews": "node scripts/previews.mjs"
   },

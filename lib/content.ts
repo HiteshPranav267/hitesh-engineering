@@ -117,6 +117,26 @@ export interface Repo {
     commits?: { sha: string; date: string; message: string }[];
 }
 
+/** A card on the About page, from content/about.yaml. */
+export interface AboutCard {
+    id: string;
+    title: string;
+    text: string;
+    link?: { label: string; href: string };
+    art: "city" | "plane" | "car" | "pokeball" | "notebook" | "note";
+    photo?: string;
+    photo_alt?: string;
+}
+
+/** An approved guestbook note, written by scripts/guestbook.mjs. */
+export interface GuestNote {
+    id: number;
+    text: string;
+    name: string;
+    login: string | null;
+    date: string;
+}
+
 export interface LibraryItem {
     title: string;
     subject: string;
@@ -129,6 +149,9 @@ export interface LibraryItem {
 }
 
 export const getLibrary = () => readYaml<{ items: LibraryItem[] }>("library.yaml").items;
+export const getLapTimes = () => readYaml<{ lap: { mine: number | null; driver: number } }>("play.yaml").lap;
+export const getAbout = () => readYaml<{ intro: string; cards: AboutCard[] }>("about.yaml");
+export const getGuestbook = (): GuestNote[] => JSON.parse(fs.readFileSync(path.join(CONTENT, "guestbook.json"), "utf8"));
 export const getProfile = () => readYaml<Profile>("profile.yaml");
 export const getExperience = () => readYaml<{ entries: ExperienceEntry[] }>("experience.yaml").entries;
 export const getSkills = () => readYaml<{ groups: SkillGroup[] }>("skills.yaml").groups;

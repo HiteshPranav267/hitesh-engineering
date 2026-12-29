@@ -1,0 +1,35 @@
+# Cards on /about/, pinned in this order.
+# text: a sentence or two. link: { label, href } is optional.
+# art: city, plane, car, pokeball, notebook or note. Used until there is a photo.
+# photo: a file in public/about/, e.g. nandi-hills.jpg, with alt text in photo_alt.
+intro: "The things that don't fit on a CV."
+cards:
+  - id: bengaluru
+    title: Bengaluru
+    text: "I grew up here and still live here. After enough time in its traffic, I built a simulator to see what would make its buses and metro faster."
+    link: { label: Guess the faster trip, href: /play/#commute }
+    art: city
+  - id: flying
+    title: Flying
+    text: "I want to be a commercial pilot one day. Engineering comes first."
+    art: plane
+  - id: racing
+    title: Racing
+    text: "I built the website for Vega Racing Electric at PES. I also made a small track of my own."
+    link: { label: Set a lap time, href: /play/#lap }
+    art: car
+  - id: pokemon
+    title: Pokémon
+    text: "There's a Poké Ball on my desk in the room. I also turned the damage formula from the first games into a chip."
+    link: { label: See the chip, href: /projects/pokemon-damage-chip/ }
+    art: pokeball
+  - id: notes
+    title: Notes
+    text: "I write my notes by hand on a tablet. Other students study from them too, so they're all here."
+    link: { label: Open the notes, href: /notes/ }
+    art: notebook
+  - id: guestbook
+    title: Say hi
+    text: "Leave a note on the wall."
+    link: { label: Guestbook, href: /guestbook/ }
+    art: note

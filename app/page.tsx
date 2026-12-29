@@ -1,6 +1,6 @@
 import Room, { type Scene } from "@/components/room/Room";
 import { shelfLayout, type Waveform } from "@/components/room/art";
-import { getExperience, getNotes, getProfile, getProjects } from "@/lib/content";
+import { getExperience, getLapTimes, getNotes, getProfile, getProjects } from "@/lib/content";
 import { preview } from "@/lib/preview";
 import scene from "@/content/scene.json";
 import wave from "@/content/room/waveform.json";
@@ -26,7 +26,7 @@ export default function RoomPage() {
     return (
         <main id="main">
             <h1 className="sr-only">Hitesh Pranav Reddy — study room</h1>
-            <Room scene={scene as unknown as Scene} spines={shelfLayout(getNotes())} wave={wave as unknown as Waveform} entries={entries} now={now} stickies={stickies} cards={cards} projects={projects} />
+            <Room scene={scene as unknown as Scene} spines={shelfLayout(getNotes())} wave={wave as unknown as Waveform} entries={entries} now={now} stickies={stickies} cards={cards} projects={projects} lap={getLapTimes()} />
         </main>
     );
 }

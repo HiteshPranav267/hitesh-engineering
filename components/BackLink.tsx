@@ -16,6 +16,9 @@ const NAMES: Record<string, string> = {
     "/contact/": "contact",
     "/github/": "GitHub projects",
     "/log/": "the learning log",
+    "/about/": "about",
+    "/play/": "the games",
+    "/guestbook/": "the guestbook",
 };
 
 const labelFor = (e: TrailEntry) => NAMES[e.path] ?? e.title ?? "the previous page";
