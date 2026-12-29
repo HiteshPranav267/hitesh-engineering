@@ -8,6 +8,7 @@ import { normPath, readTrail, writeTrail } from "@/lib/trail";
 export default function NavTrail() {
     const path = normPath(usePathname());
     useEffect(() => {
+        if (path === "/rtl-design-docs/") return; // only redirects, so "back" must skip it
         const trail = readTrail();
         if (trail.at(-2)?.path === path) trail.pop();
         else if (trail.at(-1)?.path !== path) trail.push({ path });

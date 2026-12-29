@@ -66,7 +66,6 @@ export interface Project {
     metrics: Metric[];
     sources: string[];
     images: ProjectImage[];
-    docs?: { label: string; file: string }[];
     body: string;
 }
 
@@ -90,6 +89,18 @@ export interface NoteSubject {
     cover: string;
 }
 
+/** A repo tagged portfolio-* on GitHub, as written by scripts/github-projects.mjs. */
+export interface Repo {
+    name: string;
+    group: "rtl" | "tools" | "software";
+    description: string;
+    url: string;
+    homepage: string | null;
+    languages: string[];
+    updated: string;
+    docs: { label: string; url: string }[];
+}
+
 export interface LibraryItem {
     title: string;
     subject: string;
@@ -105,6 +116,7 @@ export const getLibrary = () => readYaml<{ items: LibraryItem[] }>("library.yaml
 export const getProfile = () => readYaml<Profile>("profile.yaml");
 export const getExperience = () => readYaml<{ entries: ExperienceEntry[] }>("experience.yaml").entries;
 export const getSkills = () => readYaml<{ groups: SkillGroup[] }>("skills.yaml").groups;
+export const getRepos = () => (JSON.parse(fs.readFileSync(path.join(CONTENT, "github.json"), "utf8")) as { repos: Repo[] }).repos;
 export const getNotes = () => readYaml<{ subjects: NoteSubject[] }>("notes.yaml").subjects;
 
 export const GROUP_TITLES: Record<Project["group"], string> = {
@@ -145,6 +157,12 @@ export function formatMonth(ym: string | null): string {
     if (ym === "present") return "Present";
     const [y, m] = ym.split("-").map(Number);
     return `${MONTHS[m - 1]} ${y}`;
+}
+
+/** A timestamp as its date in Bengaluru, e.g. 29 Dec 2026. */
+export function formatDay(iso: string): string {
+    const [y, m, d] = new Date(iso).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }).split("-").map(Number);
+    return `${d} ${MONTHS[m - 1]} ${y}`;
 }
 
 export function formatRange(e: Pick<ExperienceEntry, "start" | "end">): string {

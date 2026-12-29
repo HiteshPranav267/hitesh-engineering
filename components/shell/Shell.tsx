@@ -23,7 +23,7 @@ export const PLACES: { name: string; dir: boolean; target: string }[] = [
     { name: "notes", dir: true, target: "/notes/" },
     { name: "library", dir: true, target: "/library/" },
     { name: "experience", dir: true, target: "/experience/" },
-    { name: "rtl-docs", dir: true, target: "/rtl-design-docs/" },
+    { name: "github", dir: true, target: "/github/" },
     { name: "cv.pdf", dir: false, target: "/cv/" },
     { name: "contact", dir: false, target: "/contact/" },
 ];

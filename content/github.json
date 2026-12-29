@@ -1,0 +1,167 @@
+{
+  "repos": [
+    {
+      "name": "metro-interlock",
+      "group": "rtl",
+      "description": "Small railway interlocking in SystemVerilog, with its safety rules formally proved and a page that replays the trains",
+      "url": "https://github.com/HiteshPranav267/metro-interlock",
+      "homepage": "https://hiteshpranav267.github.io/metro-interlock/",
+      "languages": [
+        "SystemVerilog",
+        "JavaScript",
+        "Rust"
+      ],
+      "updated": "2026-12-29T02:10:08Z",
+      "docs": [
+        {
+          "label": "Manual",
+          "url": "https://github.com/HiteshPranav267/metro-interlock/blob/main/docs/Metro_Interlock_Manual.pdf"
+        },
+        {
+          "label": "Layout",
+          "url": "https://github.com/HiteshPranav267/metro-interlock/blob/main/docs/layout.md"
+        },
+        {
+          "label": "Design notes",
+          "url": "https://github.com/HiteshPranav267/metro-interlock/blob/main/docs/notes.md"
+        },
+        {
+          "label": "Properties",
+          "url": "https://github.com/HiteshPranav267/metro-interlock/blob/main/docs/properties.md"
+        }
+      ]
+    },
+    {
+      "name": "pcbsense",
+      "group": "tools",
+      "description": "Offline KiCad board reviewer that finds fast signals crossing ground-plane gaps and explains the fix",
+      "url": "https://github.com/HiteshPranav267/pcbsense",
+      "homepage": "https://hiteshpranav267.github.io/pcbsense/",
+      "languages": [
+        "Python",
+        "JavaScript"
+      ],
+      "updated": "2026-12-29T01:58:11Z",
+      "docs": [
+        {
+          "label": "User manual",
+          "url": "https://github.com/HiteshPranav267/pcbsense/blob/main/docs/PCBSense_User_Manual.pdf"
+        },
+        {
+          "label": "Design notes",
+          "url": "https://github.com/HiteshPranav267/pcbsense/blob/main/docs/notes.md"
+        },
+        {
+          "label": "Validation",
+          "url": "https://github.com/HiteshPranav267/pcbsense/blob/main/docs/validation.md"
+        }
+      ]
+    },
+    {
+      "name": "pokemon-damage-chip",
+      "group": "rtl",
+      "description": "The Gen 1 damage formula as a digital block, from Rust model to finished SKY130 layout, in a small and a fast version. Unofficial fan project",
+      "url": "https://github.com/HiteshPranav267/pokemon-damage-chip",
+      "homepage": "https://hiteshpranav267.github.io/pokemon-damage-chip/",
+      "languages": [
+        "SystemVerilog",
+        "JavaScript",
+        "Rust"
+      ],
+      "updated": "2026-12-29T01:58:08Z",
+      "docs": [
+        {
+          "label": "Manual",
+          "url": "https://github.com/HiteshPranav267/pokemon-damage-chip/blob/main/docs/Damage_Chip_Manual.pdf"
+        },
+        {
+          "label": "Design notes",
+          "url": "https://github.com/HiteshPranav267/pokemon-damage-chip/blob/main/docs/notes.md"
+        }
+      ]
+    },
+    {
+      "name": "mod3329-shootout",
+      "group": "rtl",
+      "description": "Four ways to compute x mod 3329 (the ML-KEM prime) in SystemVerilog, compared fairly on SKY130 and tested on every possible input",
+      "url": "https://github.com/HiteshPranav267/mod3329-shootout",
+      "homepage": "https://hiteshpranav267.github.io/mod3329-shootout/",
+      "languages": [
+        "SystemVerilog",
+        "JavaScript",
+        "Rust"
+      ],
+      "updated": "2026-12-29T01:58:05Z",
+      "docs": [
+        {
+          "label": "Manual",
+          "url": "https://github.com/HiteshPranav267/mod3329-shootout/blob/main/docs/Mod3329_Shootout_Manual.pdf"
+        },
+        {
+          "label": "Design notes",
+          "url": "https://github.com/HiteshPranav267/mod3329-shootout/blob/main/docs/notes.md"
+        }
+      ]
+    },
+    {
+      "name": "mars-to-pqc",
+      "group": "rtl",
+      "description": "Reed-Muller codes from Mariner 9 (1971) to post-quantum HQC: Rust model, three SystemVerilog decoders laid out on SKY130, and a noisy photo demo",
+      "url": "https://github.com/HiteshPranav267/mars-to-pqc",
+      "homepage": "https://hiteshpranav267.github.io/mars-to-pqc/",
+      "languages": [
+        "SystemVerilog",
+        "Rust",
+        "JavaScript",
+        "C++"
+      ],
+      "updated": "2026-12-29T01:58:02Z",
+      "docs": [
+        {
+          "label": "Manual",
+          "url": "https://github.com/HiteshPranav267/mars-to-pqc/blob/main/docs/Mars_to_PQC_Manual.pdf"
+        },
+        {
+          "label": "Design notes",
+          "url": "https://github.com/HiteshPranav267/mars-to-pqc/blob/main/docs/notes.md"
+        }
+      ]
+    },
+    {
+      "name": "adsb-decoder",
+      "group": "rtl",
+      "description": "ADS-B aircraft message receiver in SystemVerilog, checked bit for bit against a Rust model",
+      "url": "https://github.com/HiteshPranav267/adsb-decoder",
+      "homepage": "https://hiteshpranav267.github.io/adsb-decoder/",
+      "languages": [
+        "SystemVerilog",
+        "Rust",
+        "JavaScript"
+      ],
+      "updated": "2026-12-29T01:57:59Z",
+      "docs": [
+        {
+          "label": "Manual",
+          "url": "https://github.com/HiteshPranav267/adsb-decoder/blob/main/docs/ADSB_Decoder_Manual.pdf"
+        },
+        {
+          "label": "Design notes",
+          "url": "https://github.com/HiteshPranav267/adsb-decoder/blob/main/docs/notes.md"
+        }
+      ]
+    },
+    {
+      "name": "blr-transit-sim",
+      "group": "software",
+      "description": "Simulate changes to Bengaluru's metro and bus network and see what happens to travel times",
+      "url": "https://github.com/HiteshPranav267/blr-transit-sim",
+      "homepage": "https://hiteshpranav267.github.io/blr-transit-sim/",
+      "languages": [
+        "JavaScript",
+        "Python"
+      ],
+      "updated": "2026-12-23T11:35:22Z",
+      "docs": []
+    }
+  ]
+}

@@ -42,9 +42,9 @@
         },
         {
             "id": "fieldnotes",
-            "label": "RTL Design Documentation",
+            "label": "Notebook — GitHub projects",
             "kind": "link",
-            "target": "/rtl-design-docs/",
+            "target": "/github/",
             "layer": 3,
             "box": [
                 300,

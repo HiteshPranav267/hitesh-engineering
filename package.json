@@ -11,6 +11,7 @@
     "serve": "node scripts/serve-out.mjs",
     "lint": "eslint",
     "notes:build": "python scripts/notes/build.py",
+    "github:sync": "node scripts/github-projects.mjs",
     "cv:pdf": "node scripts/cv-pdf.mjs"
   },
   "dependencies": {
