@@ -671,6 +671,11 @@ dl.facts dd {
     font-size: 0.92rem;
 }
 
+.reader-credit {
+    margin: 0.7rem 0 0;
+    font-size: 0.95rem;
+}
+
 .reader-tools select,
 .reader-tools input {
     font: inherit;

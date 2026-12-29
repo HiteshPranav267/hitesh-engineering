@@ -257,6 +257,11 @@ export default function NotesReader({ files }: { files: NoteFile[] }) {
                     Open in new tab
                 </a>
             </div>
+            {file.credit && (
+                <p className="reader-credit">
+                    <strong>Credit:</strong> {file.credit}
+                </p>
+            )}
             <div className={`reader${file.topics.length ? " with-topics" : ""}`}>
                 <div
                     ref={scroller}

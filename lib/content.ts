@@ -76,6 +76,8 @@ export interface NoteFile {
     pdf: string;
     pages: number;
     revised: string;
+    /** Who made the pages that are not mine. */
+    credit?: string;
     topics: { name: string; page: number }[];
 }
 
