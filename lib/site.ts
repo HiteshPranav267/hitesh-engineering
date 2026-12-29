@@ -9,3 +9,5 @@ export function asset(path: string): string {
 export const NOTES_PDF_BASE = process.env.NEXT_PUBLIC_NOTES_PDF_BASE || asset("notes");
 
 export const SITE_URL = "https://hiteshpranav267.github.io/hitesh-engineering";
+
+export const SITE_REPO = "https://github.com/HiteshPranav267/hitesh-engineering";

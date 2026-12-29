@@ -6,9 +6,15 @@ import { replaceUrl, safeStorage, setStorage, useBrowserValue, useLocation } fro
 import type { NoteFile } from "@/lib/content";
 import { openPdf, type PdfDoc } from "@/lib/pdf";
 import { setDone, topicKey, useDone } from "@/lib/progress";
-import { NOTES_PDF_BASE } from "@/lib/site";
+import { NOTES_PDF_BASE, SITE_REPO, SITE_URL } from "@/lib/site";
 
 const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
+/** A new GitHub issue with the PDF and page already filled in. */
+function reportUrl(file: NoteFile, page: number) {
+    const link = `${SITE_URL}${location.pathname.slice(location.pathname.indexOf("/notes/"))}?u=${file.stem}#p${page}`;
+    return `${SITE_REPO}/issues/new?${new URLSearchParams({ title: `Mistake in ${file.unit}, page ${page}`, body: `${link}\n\nWhat is wrong:\n\n\nWhat it should say, if you know:\n` })}`;
+}
+
 const PAD = 12; // px around the page column inside the viewer
 
 function parseLocation(loc: string): { unit: string | null; page: number } {
@@ -255,6 +261,19 @@ export default function NotesReader({ files }: { files: NoteFile[] }) {
                 </a>
                 <a className="tool-button" href={url} target="_blank" rel="noopener">
                     Open in new tab
+                </a>
+                <a
+                    className="tool-button"
+                    href={`${SITE_REPO}/issues/new`}
+                    target="_blank"
+                    rel="noopener"
+                    title="Opens a GitHub issue for this page"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        window.open(reportUrl(file, current), "_blank", "noopener");
+                    }}
+                >
+                    Report a mistake
                 </a>
             </div>
             {file.credit && (

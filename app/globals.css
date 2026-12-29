@@ -344,6 +344,125 @@ main.page {
     margin-top: 0.4rem;
 }
 
+/* chip layout viewer */
+
+.chip-main {
+    display: grid;
+    gap: 1rem 1.5rem;
+}
+
+@media (min-width: 52rem) {
+    .chip-main {
+        grid-template-columns: minmax(0, 1fr) 17rem;
+    }
+}
+
+.chip-stage {
+    position: relative;
+    height: min(80vh, 44rem, 105vw);
+    background: #13161d;
+    border: 1px solid var(--rule);
+}
+
+.chip-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+}
+
+.chip-stage canvas:active {
+    cursor: grabbing;
+}
+
+.figure .chip-stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: 0;
+}
+
+.chip-zoom {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    display: flex;
+    gap: 0.3rem;
+}
+
+.chip-scale {
+    position: absolute;
+    left: 0.8rem;
+    bottom: 0.7rem;
+    border-bottom: 2px solid #f2f0e6;
+    color: #f2f0e6;
+    font-size: 0.8rem;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.chip-side fieldset {
+    border: 0;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.15rem 0.6rem;
+    font-size: 0.95rem;
+}
+
+.chip-side input {
+    accent-color: var(--accent);
+}
+
+.chip-blocks {
+    list-style: none;
+    margin: 0.3rem 0 0;
+    padding: 0;
+}
+
+.chip-blocks button {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    width: 100%;
+    padding: 0.25rem 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.chip-blocks button:hover,
+.chip-blocks button[aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.chip-blocks p {
+    margin: 0.1rem 0 0.6rem 1.4rem;
+    font-size: 0.92rem;
+}
+
+.chip-blocks p .meta {
+    display: block;
+    margin-top: 0.3rem;
+}
+
+.chip-dot {
+    flex: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 1px solid var(--fg);
+}
+
 .lede {
     font-size: 1.15rem;
     max-width: 60ch;

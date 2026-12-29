@@ -53,6 +53,14 @@ export interface ProjectImage {
     caption: string;
 }
 
+/** A chip layout to explore on the project page. The file comes from scripts/layout/build.py. */
+export interface ProjectLayout {
+    file: string;
+    poster: string;
+    caption: string;
+    blocks: { id: string; name: string; text: string }[];
+}
+
 export interface Project {
     slug: string;
     title: string;
@@ -67,6 +75,7 @@ export interface Project {
     metrics: Metric[];
     sources: string[];
     images: ProjectImage[];
+    layout?: ProjectLayout;
     body: string;
 }
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BackLink from "@/components/BackLink";
+import LayoutViewer from "@/components/LayoutViewer";
 import Mdx from "@/components/Mdx";
 import { getProjects, getRepos, GROUP_TITLES } from "@/lib/content";
 import { preview } from "@/lib/preview";
@@ -70,6 +71,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     <figcaption className="meta">{img.caption}</figcaption>
                 </figure>
             ))}
+            {p.layout && <LayoutViewer layout={p.layout} />}
             <Mdx source={p.body} />
         </main>
     );

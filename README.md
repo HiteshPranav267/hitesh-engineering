@@ -31,6 +31,16 @@ The site deploys to GitHub Pages from `main` via `.github/workflows/deploy.yml`,
 | `app/` | Routes: `/` (room), `/list`, `/projects`, `/notes`, `/experience`, `/cv`, `/contact`, `/github`, `/log` |
 | `private/` | Gitignored: `main.md`, note PDF sources, assets, the render cache, TODO-CONFIRM |
 
+## Chip layout viewer
+
+A project with a `layout` in its frontmatter gets a layout to pan and zoom on its page. `scripts/layout/build.py` makes the file from a finished LibreLane run:
+
+```
+scripts/notes/.venv/Scripts/python scripts/layout/build.py PATH/TO/RUN/final reducer public/layouts/mod3329-barrett.json
+```
+
+It sorts cells into blocks by following the wires between registers. That part is written for the two-stage Barrett design in mod3329-shootout, so another chip needs its own rules in `find_blocks`. The cell shapes come from the open SKY130 library (Apache 2.0).
+
 ## Notes pipeline
 
 ```

@@ -23,8 +23,39 @@ sources: [mod3329-shootout/README.md]
 images:
   - src: projects/mod3329-shootout.webp
     caption: "The page after a duel. All four circuits find the same remainder, and Barrett is first."
-  - src: projects/mod3329-layout.webp
-    caption: "The two-stage Barrett design after place and route, 122 × 132 µm."
+layout:
+  file: layouts/mod3329-barrett.json
+  poster: projects/mod3329-layout.webp
+  caption: "The two-stage Barrett design after place and route, 122 × 132 µm."
+  # Same order as BLOCKS in scripts/layout/build.py
+  blocks:
+    - id: input
+      name: Input register
+      text: "24 flip-flops that hold the number x."
+    - id: step1
+      name: "Step 1: estimate the quotient"
+      text: "Multiplies x by 5039 and drops the low 24 bits. That gives the quotient, or one less. The biggest block, with 720 of the cells."
+    - id: pipe
+      name: Pipeline register
+      text: "25 flip-flops that cut the work into two stages. They carry the 12-bit quotient and the low 13 bits of x."
+    - id: step2
+      name: "Step 2: find the remainder"
+      text: "Works out x minus quotient × 3329, then takes away 3329 once more if the result is still too big."
+    - id: output
+      name: Output register
+      text: "12 flip-flops that hold the answer, 0 to 3328."
+    - id: valid
+      name: Valid bits
+      text: "Three flip-flops and their reset logic. They mark which clocks carry a real answer."
+    - id: clock
+      name: Clock tree
+      text: "Spreads the clock so that it reaches every flip-flop at nearly the same time."
+    - id: buffers
+      name: Pin buffers and delays
+      text: "Buffers next to the pins, and 12 delay cells for signals that would arrive too early. The tools added these, they are not in the RTL."
+    - id: support
+      name: Fill and taps
+      text: "No logic. They fill the gaps between gates and connect the wells to power and ground."
 ---
 
 
