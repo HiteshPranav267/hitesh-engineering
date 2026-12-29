@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Profile } from "@/lib/content";
 
@@ -15,6 +16,7 @@ export default function SiteFooter({ profile }: { profile: Profile }) {
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>
                 <a href={profile.links.github}>GitHub</a>
                 <a href={profile.links.linkedin}>LinkedIn</a>
+                <Link href="/offline/">Read the notes offline</Link>
             </div>
             <p className="inner binary" aria-hidden="true" title="8-bit ASCII. Decode it.">
                 {BINARY}

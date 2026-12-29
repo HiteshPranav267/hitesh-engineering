@@ -126,6 +126,28 @@
             "when": "weekend"
         },
         {
+            "id": "exam",
+            "label": "Note: your next exam",
+            "kind": "link",
+            "target": "/log/",
+            "layer": 3,
+            "box": [
+                132,
+                90
+            ],
+            "landscape": {
+                "x": 268,
+                "y": 712,
+                "s": 1
+            },
+            "portrait": {
+                "x": 290,
+                "y": 1400,
+                "s": 1
+            },
+            "when": "exam"
+        },
+        {
             "id": "coffee",
             "label": "Emergency coffee",
             "kind": "toy",
@@ -149,7 +171,7 @@
         },
         {
             "id": "shelf",
-            "label": "Notebook shelf — notes",
+            "label": "Notebook shelf — notes, offline too",
             "kind": "link",
             "target": "/notes/",
             "layer": 1,
@@ -338,7 +360,7 @@
         },
         {
             "id": "window",
-            "label": "Window — rain",
+            "label": "Window",
             "kind": "rain",
             "target": null,
             "layer": 0,

@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { safeStorage, setStorage, useBrowserValue } from "@/lib/browser";
+import { findEgg } from "@/lib/eggs";
 
 /** Topics a visitor has ticked off, kept in their own browser: topicKey -> the day it was ticked (YYYY-MM-DD). */
 export type Done = Record<string, string>;
@@ -37,6 +38,7 @@ export function setDone(keys: string[], on: boolean) {
         else delete done[k];
     }
     setStorage("local", KEY, JSON.stringify(done));
+    if (on) findEgg("tick");
 }
 
 export const clearDone = () => setStorage("local", KEY, "{}");

@@ -1,0 +1,429 @@
+[
+ {
+  "name": "Christmas",
+  "look": "lights",
+  "on": "2026-12-25",
+  "from": "2026-12-20",
+  "to": "2026-12-31"
+ },
+ {
+  "name": "New Year",
+  "look": "bunting",
+  "on": "2027-01-01",
+  "from": "2027-01-01",
+  "to": "2027-01-02"
+ },
+ {
+  "name": "Sankranti",
+  "look": "kites",
+  "on": "2027-01-14",
+  "from": "2027-01-14",
+  "to": "2027-01-15"
+ },
+ {
+  "name": "Republic Day",
+  "look": "flag",
+  "on": "2027-01-26",
+  "from": "2027-01-26",
+  "to": "2027-01-26"
+ },
+ {
+  "name": "Eid",
+  "look": "lanterns",
+  "on": "2027-03-10",
+  "from": "2027-03-09",
+  "to": "2027-03-11"
+ },
+ {
+  "name": "Holi",
+  "look": "colours",
+  "on": "2027-03-22",
+  "from": "2027-03-22",
+  "to": "2027-03-22"
+ },
+ {
+  "name": "Ugadi",
+  "look": "toran",
+  "on": "2027-04-07",
+  "from": "2027-04-07",
+  "to": "2027-04-08"
+ },
+ {
+  "name": "Independence Day",
+  "look": "flag",
+  "on": "2027-08-15",
+  "from": "2027-08-15",
+  "to": "2027-08-15"
+ },
+ {
+  "name": "Ganesha Chaturthi",
+  "look": "toran",
+  "on": "2027-09-04",
+  "from": "2027-09-04",
+  "to": "2027-09-05"
+ },
+ {
+  "name": "Dasara",
+  "look": "toran",
+  "on": "2027-10-09",
+  "from": "2027-10-08",
+  "to": "2027-10-09"
+ },
+ {
+  "name": "Deepavali",
+  "look": "diyas",
+  "on": "2027-10-29",
+  "from": "2027-10-27",
+  "to": "2027-10-30"
+ },
+ {
+  "name": "Kannada Rajyotsava",
+  "look": "karnataka",
+  "on": "2027-11-01",
+  "from": "2027-11-01",
+  "to": "2027-11-01"
+ },
+ {
+  "name": "Christmas",
+  "look": "lights",
+  "on": "2027-12-25",
+  "from": "2027-12-20",
+  "to": "2027-12-31"
+ },
+ {
+  "name": "New Year",
+  "look": "bunting",
+  "on": "2028-01-01",
+  "from": "2028-01-01",
+  "to": "2028-01-02"
+ },
+ {
+  "name": "Sankranti",
+  "look": "kites",
+  "on": "2028-01-15",
+  "from": "2028-01-15",
+  "to": "2028-01-16"
+ },
+ {
+  "name": "Republic Day",
+  "look": "flag",
+  "on": "2028-01-26",
+  "from": "2028-01-26",
+  "to": "2028-01-26"
+ },
+ {
+  "name": "Eid",
+  "look": "lanterns",
+  "on": "2028-02-27",
+  "from": "2028-02-26",
+  "to": "2028-02-28"
+ },
+ {
+  "name": "Holi",
+  "look": "colours",
+  "on": "2028-03-11",
+  "from": "2028-03-11",
+  "to": "2028-03-11"
+ },
+ {
+  "name": "Ugadi",
+  "look": "toran",
+  "on": "2028-03-27",
+  "from": "2028-03-27",
+  "to": "2028-03-28"
+ },
+ {
+  "name": "Independence Day",
+  "look": "flag",
+  "on": "2028-08-15",
+  "from": "2028-08-15",
+  "to": "2028-08-15"
+ },
+ {
+  "name": "Ganesha Chaturthi",
+  "look": "toran",
+  "on": "2028-08-23",
+  "from": "2028-08-23",
+  "to": "2028-08-24"
+ },
+ {
+  "name": "Dasara",
+  "look": "toran",
+  "on": "2028-09-27",
+  "from": "2028-09-26",
+  "to": "2028-09-27"
+ },
+ {
+  "name": "Deepavali",
+  "look": "diyas",
+  "on": "2028-10-17",
+  "from": "2028-10-15",
+  "to": "2028-10-18"
+ },
+ {
+  "name": "Kannada Rajyotsava",
+  "look": "karnataka",
+  "on": "2028-11-01",
+  "from": "2028-11-01",
+  "to": "2028-11-01"
+ },
+ {
+  "name": "Christmas",
+  "look": "lights",
+  "on": "2028-12-25",
+  "from": "2028-12-20",
+  "to": "2028-12-31"
+ },
+ {
+  "name": "New Year",
+  "look": "bunting",
+  "on": "2029-01-01",
+  "from": "2029-01-01",
+  "to": "2029-01-02"
+ },
+ {
+  "name": "Sankranti",
+  "look": "kites",
+  "on": "2029-01-14",
+  "from": "2029-01-14",
+  "to": "2029-01-15"
+ },
+ {
+  "name": "Republic Day",
+  "look": "flag",
+  "on": "2029-01-26",
+  "from": "2029-01-26",
+  "to": "2029-01-26"
+ },
+ {
+  "name": "Eid",
+  "look": "lanterns",
+  "on": "2029-02-15",
+  "from": "2029-02-14",
+  "to": "2029-02-16"
+ },
+ {
+  "name": "Holi",
+  "look": "colours",
+  "on": "2029-03-01",
+  "from": "2029-03-01",
+  "to": "2029-03-01"
+ },
+ {
+  "name": "Ugadi",
+  "look": "toran",
+  "on": "2029-04-14",
+  "from": "2029-04-14",
+  "to": "2029-04-15"
+ },
+ {
+  "name": "Independence Day",
+  "look": "flag",
+  "on": "2029-08-15",
+  "from": "2029-08-15",
+  "to": "2029-08-15"
+ },
+ {
+  "name": "Ganesha Chaturthi",
+  "look": "toran",
+  "on": "2029-09-11",
+  "from": "2029-09-11",
+  "to": "2029-09-12"
+ },
+ {
+  "name": "Dasara",
+  "look": "toran",
+  "on": "2029-10-16",
+  "from": "2029-10-15",
+  "to": "2029-10-16"
+ },
+ {
+  "name": "Kannada Rajyotsava",
+  "look": "karnataka",
+  "on": "2029-11-01",
+  "from": "2029-11-01",
+  "to": "2029-11-01"
+ },
+ {
+  "name": "Deepavali",
+  "look": "diyas",
+  "on": "2029-11-05",
+  "from": "2029-11-03",
+  "to": "2029-11-06"
+ },
+ {
+  "name": "Christmas",
+  "look": "lights",
+  "on": "2029-12-25",
+  "from": "2029-12-20",
+  "to": "2029-12-31"
+ },
+ {
+  "name": "New Year",
+  "look": "bunting",
+  "on": "2030-01-01",
+  "from": "2030-01-01",
+  "to": "2030-01-02"
+ },
+ {
+  "name": "Sankranti",
+  "look": "kites",
+  "on": "2030-01-14",
+  "from": "2030-01-14",
+  "to": "2030-01-15"
+ },
+ {
+  "name": "Republic Day",
+  "look": "flag",
+  "on": "2030-01-26",
+  "from": "2030-01-26",
+  "to": "2030-01-26"
+ },
+ {
+  "name": "Eid",
+  "look": "lanterns",
+  "on": "2030-02-05",
+  "from": "2030-02-04",
+  "to": "2030-02-06"
+ },
+ {
+  "name": "Holi",
+  "look": "colours",
+  "on": "2030-03-20",
+  "from": "2030-03-20",
+  "to": "2030-03-20"
+ },
+ {
+  "name": "Ugadi",
+  "look": "toran",
+  "on": "2030-04-03",
+  "from": "2030-04-03",
+  "to": "2030-04-04"
+ },
+ {
+  "name": "Independence Day",
+  "look": "flag",
+  "on": "2030-08-15",
+  "from": "2030-08-15",
+  "to": "2030-08-15"
+ },
+ {
+  "name": "Ganesha Chaturthi",
+  "look": "toran",
+  "on": "2030-09-01",
+  "from": "2030-09-01",
+  "to": "2030-09-02"
+ },
+ {
+  "name": "Dasara",
+  "look": "toran",
+  "on": "2030-10-06",
+  "from": "2030-10-05",
+  "to": "2030-10-06"
+ },
+ {
+  "name": "Deepavali",
+  "look": "diyas",
+  "on": "2030-10-26",
+  "from": "2030-10-24",
+  "to": "2030-10-27"
+ },
+ {
+  "name": "Kannada Rajyotsava",
+  "look": "karnataka",
+  "on": "2030-11-01",
+  "from": "2030-11-01",
+  "to": "2030-11-01"
+ },
+ {
+  "name": "Christmas",
+  "look": "lights",
+  "on": "2030-12-25",
+  "from": "2030-12-20",
+  "to": "2030-12-31"
+ },
+ {
+  "name": "New Year",
+  "look": "bunting",
+  "on": "2031-01-01",
+  "from": "2031-01-01",
+  "to": "2031-01-02"
+ },
+ {
+  "name": "Sankranti",
+  "look": "kites",
+  "on": "2031-01-15",
+  "from": "2031-01-15",
+  "to": "2031-01-16"
+ },
+ {
+  "name": "Eid",
+  "look": "lanterns",
+  "on": "2031-01-25",
+  "from": "2031-01-24",
+  "to": "2031-01-26"
+ },
+ {
+  "name": "Republic Day",
+  "look": "flag",
+  "on": "2031-01-26",
+  "from": "2031-01-26",
+  "to": "2031-01-26"
+ },
+ {
+  "name": "Holi",
+  "look": "colours",
+  "on": "2031-03-09",
+  "from": "2031-03-09",
+  "to": "2031-03-09"
+ },
+ {
+  "name": "Ugadi",
+  "look": "toran",
+  "on": "2031-03-24",
+  "from": "2031-03-24",
+  "to": "2031-03-25"
+ },
+ {
+  "name": "Independence Day",
+  "look": "flag",
+  "on": "2031-08-15",
+  "from": "2031-08-15",
+  "to": "2031-08-15"
+ },
+ {
+  "name": "Ganesha Chaturthi",
+  "look": "toran",
+  "on": "2031-09-20",
+  "from": "2031-09-20",
+  "to": "2031-09-21"
+ },
+ {
+  "name": "Dasara",
+  "look": "toran",
+  "on": "2031-10-25",
+  "from": "2031-10-24",
+  "to": "2031-10-25"
+ },
+ {
+  "name": "Kannada Rajyotsava",
+  "look": "karnataka",
+  "on": "2031-11-01",
+  "from": "2031-11-01",
+  "to": "2031-11-01"
+ },
+ {
+  "name": "Deepavali",
+  "look": "diyas",
+  "on": "2031-11-14",
+  "from": "2031-11-12",
+  "to": "2031-11-15"
+ },
+ {
+  "name": "Christmas",
+  "look": "lights",
+  "on": "2031-12-25",
+  "from": "2031-12-20",
+  "to": "2031-12-31"
+ }
+]

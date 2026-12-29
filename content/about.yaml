@@ -7,7 +7,7 @@ cards:
   - id: bengaluru
     title: Bengaluru
     text: "I grew up here and still live here. After enough time in its traffic, I built a simulator to see what would make its buses and metro faster."
-    link: { label: Guess the faster trip, href: /play/#commute }
+    link: { label: Guess the faster or cheaper trip, href: /play/#commute }
     art: city
   - id: flying
     title: Flying

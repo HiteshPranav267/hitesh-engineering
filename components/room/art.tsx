@@ -8,6 +8,7 @@
  * data-replace="[[REPLACE WITH HANDWRITING PHOTO]]".
  */
 
+import type { ReactNode } from "react";
 import type { ExperienceEntry, NoteSubject } from "@/lib/content";
 
 const REPLACE = "[[REPLACE WITH HANDWRITING PHOTO]]";
@@ -357,7 +358,39 @@ export function Lanyards({ cards }: { cards: { title: string; sub: string; cls: 
     );
 }
 
-export function Window({ sky, uid }: { sky: "day" | "sunset" | "night"; uid: string }) {
+/** The moon as it is tonight. phase: 0 new, 0.5 full. */
+function Moon({ phase }: { phase: number }) {
+    const r = 22;
+    const lit = phase < 0.5 ? phase : 1 - phase; // 0 new to 0.5 full
+    const edge = Math.abs(Math.cos(2 * Math.PI * lit)) * r;
+    return (
+        <g transform={`translate(282 86) scale(${phase < 0.5 ? 1 : -1} 1)`}>
+            <circle r={r} opacity="0.12" />
+            <path d={`M0 ${-r} A${r} ${r} 0 0 1 0 ${r} A${edge.toFixed(2)} ${r} 0 0 ${lit < 0.25 ? 0 : 1} 0 ${-r}`} />
+        </g>
+    );
+}
+
+const CLOUDS = [
+    [70, 74, 1],
+    [250, 150, 0.8],
+    [180, 50, 1.15],
+    [40, 170, 0.9],
+    [310, 60, 1.05],
+    [140, 130, 1.2],
+];
+
+export interface Outside {
+    sky: "day" | "sunset" | "night";
+    /** 0 to 100, how much of the sky is covered. */
+    cloud: number;
+    fog: boolean;
+    storm: boolean;
+    moon: number;
+}
+
+export function Window({ out, uid, children }: { out: Outside; uid: string; children?: ReactNode }) {
+    const { sky, cloud, fog, storm, moon } = out;
     return (
         <g>
             <defs>
@@ -382,7 +415,7 @@ export function Window({ sky, uid }: { sky: "day" | "sunset" | "night"; uid: str
             <g clipPath={`url(#sky-clip-${uid})`}>
                 {sky === "night" && (
                     <g className="f-cream">
-                        <circle cx="282" cy="86" r="22" />
+                        <Moon phase={moon} />
                         {[
                             [60, 60], [120, 110], [200, 50], [90, 170], [320, 160], [240, 140], [160, 200],
                         ].map(([x, y]) => (
@@ -391,15 +424,23 @@ export function Window({ sky, uid }: { sky: "day" | "sunset" | "night"; uid: str
                     </g>
                 )}
                 {sky !== "night" && <circle cx="280" cy={sky === "day" ? 90 : 290} r="26" className="f-cream" opacity="0.85" />}
+                {cloud > 60 && <rect x="22" y="22" width="336" height="356" fill={sky === "night" ? "#1b2230" : "#8d979c"} opacity={((cloud - 60) / 40) * 0.6} />}
+                {CLOUDS.slice(0, Math.round((cloud / 100) * CLOUDS.length)).map(([x, y, s], i) => (
+                    <g key={x} transform={`translate(${x} ${y}) scale(${s})`}>
+                        <path d="M-34 14 a14 14 0 0 1 4 -27 a20 20 0 0 1 37 -5 a15 15 0 0 1 25 12 a10.5 10.5 0 0 1 0 20 Z" className="cloud" fill={sky === "night" ? "#39445a" : cloud > 75 ? "#c3c9c9" : "#f4efe4"} opacity="0.9" style={{ animationDelay: `${i * -9}s` }} />
+                    </g>
+                ))}
+                {storm && <rect x="22" y="22" width="336" height="356" className="f-cream lightning" />}
                 {/* distant rooftops */}
                 <polygon points="22,378 22,300 70,300 70,276 112,276 112,318 168,318 168,262 196,248 224,262 224,330 280,330 280,292 330,292 330,250 358,250 358,378" className="f-black" opacity={sky === "night" ? 0.6 : 0.28} />
                 {sky === "night" &&
                     [
                         [84, 290], [128, 300], [176, 282], [292, 306], [340, 270], [208, 300],
                     ].map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="6" height="8" className="f-amber" opacity="0.8" />)}
+                {fog && [120, 190, 250, 310].map((y, i) => <rect key={y} x="22" y={y} width="336" height="44" className="f-cream" opacity={0.18 + i * 0.09} />)}
                 <g className="rain" clipPath={`url(#sky-clip-${uid})`}>
                     {Array.from({ length: 28 }, (_, i) => (
-                        <line key={i} x1={30 + ((i * 53) % 330)} y1={-40 + ((i * 97) % 300)} x2={24 + ((i * 53) % 330)} y2={-14 + ((i * 97) % 300)} className="s-rain" />
+                        <line key={i} x1={30 + ((i * 53) % 330)} y1={-40 + ((i * 131) % 370)} x2={24 + ((i * 53) % 330)} y2={-14 + ((i * 131) % 370)} className="s-rain" />
                     ))}
                 </g>
             </g>
@@ -408,6 +449,7 @@ export function Window({ sky, uid }: { sky: "day" | "sunset" | "night"; uid: str
             <rect x="0" y="0" width="380" height="400" fill="none" className="s-frame" />
             <rect x="-14" y="400" width="408" height="20" className="f-cream" />
             <rect x="-14" y="420" width="408" height="6" className="f-black" opacity="0.2" />
+            {children}
         </g>
     );
 }
@@ -595,6 +637,23 @@ export function WeekendNote() {
 }
 
 /** A folded note. It says not to. */
+/** On the desk when the visitor has an exam coming up in their learning log. */
+export function ExamNote({ name, when }: { name: string; when: string }) {
+    return (
+        <g>
+            <polygon points="6,10 126,2 130,84 10,90" className="f-black" opacity="0.2" />
+            <polygon points="2,4 122,-4 126,78 6,84" className="f-cream" />
+            <polygon points="2,4 122,-4 122.6,8 2.6,16" className="f-brick" />
+            <text x="14" y="42" className="hand-note" transform="rotate(-4 14 42)" textLength={name.length > 13 ? 104 : undefined} lengthAdjust="spacingAndGlyphs">
+                {name}
+            </text>
+            <text x="16" y="64" className="hand-note small" transform="rotate(-4 16 64)">
+                exam {when}
+            </text>
+        </g>
+    );
+}
+
 export function DontOpen() {
     return (
         <g>

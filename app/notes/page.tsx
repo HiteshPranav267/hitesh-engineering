@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BackLink from "@/components/BackLink";
+import ContinueReading from "@/components/ContinueReading";
 import NotesSearch from "@/components/NotesSearch";
 import StudyTimer from "@/components/eggs/StudyTimer";
 import { getNotes } from "@/lib/content";
@@ -10,7 +11,7 @@ const all = getNotes();
 
 export const metadata = preview({
     title: "Handwritten notes",
-    description: `${all.reduce((n, s) => n + s.pages, 0).toLocaleString("en")} pages of ECE notes across ${all.length} subjects, searchable by topic.`,
+    description: `${all.reduce((n, s) => n + s.pages, 0).toLocaleString("en")} pages of ECE notes across ${all.length} subjects, searchable by topic. Save them to read offline.`,
     path: "notes/",
     card: "notes",
 });
@@ -29,8 +30,17 @@ export default function NotesPage() {
                 {subjects.length} subjects · {total.toLocaleString("en")} pages · <Link href="/library/">Library: slides, question banks, PYQs and more</Link>
             </p>
             <p className="meta">
-                <Link href="/log/">Learning log: tick off topics as you study</Link>
+                <Link href="/log/">Learning log: tick off topics as you study, and plan for an exam</Link>
             </p>
+            <aside className="offline-banner">
+                <p>
+                    <strong>These work offline.</strong> Save a subject to your phone and read it with no internet.
+                </p>
+                <Link className="tool-button" href="/offline/">
+                    Save notes offline
+                </Link>
+            </aside>
+            <ContinueReading subjects={all.map((s) => ({ slug: s.slug, subject: s.name ?? s.subject, units: s.files.map(({ stem, unit, pages }) => ({ stem, unit, pages })) }))} />
             <p className="meta">
                 <span className="dept dept-SH" />
                 S&amp;H <span className="dept dept-ECE" style={{ marginLeft: "0.8rem" }} />

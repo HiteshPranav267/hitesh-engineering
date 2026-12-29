@@ -8,10 +8,15 @@ import { setTheme, useTheme } from "@/components/ThemeToggle";
 import { safeStorage, setStorage } from "@/lib/browser";
 import type { ExperienceEntry } from "@/lib/content";
 import { findEgg } from "@/lib/eggs";
+import { daysTo, inDays, useExams } from "@/lib/exams";
+import { useFestival } from "@/lib/festivals";
 import { useIst } from "@/lib/ist";
+import { dayOf } from "@/lib/progress";
 import { asset } from "@/lib/site";
-import { Calendar, Clock, DontOpen, FieldNotes, Lamp, Lanyards, Laptop, Mug, NightCoffee, Phone, Plane, Plant, Pokeball, Shelf, Speaker, Stickies, Tablet, Tray, WeekendNote, Window, type SpineGeom, type Waveform } from "./art";
+import { describe, isFog, isRain, isStorm, moonPhase, skyAt, useWeather } from "@/lib/weather";
+import { Calendar, Clock, DontOpen, ExamNote, FieldNotes, Lamp, Lanyards, Laptop, Mug, NightCoffee, Phone, Plane, Plant, Pokeball, Shelf, Speaker, Stickies, Tablet, Tray, WeekendNote, Window, type SpineGeom, type Waveform } from "./art";
 import type { LapTimes } from "@/components/LapGame";
+import Decor from "./decor";
 import LaptopOS, { type OsProject, type ScreenRect } from "./LaptopOS";
 import { Burnout, DarkRoom, Screensaver, type Rect } from "./Overlays";
 import { rollPokemon, spriteUrl } from "./pokemon";
@@ -35,7 +40,7 @@ export interface SceneObject {
     box: [number, number];
     landscape: Placement;
     portrait: Placement;
-    when?: "late" | "weekend";
+    when?: "late" | "weekend" | "exam";
 }
 
 export interface Scene {
@@ -65,6 +70,7 @@ const SCREEN = [52, 14, 316, 212]; // the laptop's screen inside its art box (se
 const THROW = new Set(["fieldnotes", "clock", "dontopen", "weekend", "coffee", "tray", "phone", "speaker", "mug", "plant"]);
 const WOBBLE = [...THROW, "laptop", "lamp"];
 const IDLE_MS = 60_000;
+const EXAM_DAYS = 30; // an exam in the learning log puts a note on the desk this many days before
 
 /** Run once room.css has applied (on client navigation the stylesheet can land after mount). */
 function whenStyled(el: HTMLElement | null, cb: () => void) {
@@ -98,8 +104,18 @@ export default function Room({ scene, spines, wave, entries, now, stickies, card
     const router = useRouter();
     const theme = useTheme();
     const ist = useIst();
-    const sky = ist ? (ist.dark ? "night" : "day") : "night"; // 6 AM–6 PM IST is daylight
-    const [rain, setRain] = useState(false);
+    const weather = useWeather();
+    const festival = useFestival();
+    // The sky follows Bengaluru's real sunrise and sunset. Until the clock is known, it is night.
+    const sky = ist ? skyAt(ist.h * 60 + Number(ist.hhmm.slice(3)), weather) : "night";
+    const wet = !!weather && isRain(weather.code);
+    const [rainSwitch, setRainSwitch] = useState<boolean | null>(null); // the visitor's choice beats the weather
+    const rain = rainSwitch ?? wet;
+    const exam = useExams().find((e) => {
+        const n = daysTo(e.date, dayOf(new Date()));
+        return n >= 0 && n <= EXAM_DAYS;
+    });
+    const examWhen = exam ? inDays(daysTo(exam.date, dayOf(new Date()))) : "";
     const [music, setMusic] = useState(false);
     const root = useRef<HTMLDivElement>(null);
     const fade = useRef<HTMLDivElement>(null);
@@ -117,7 +133,7 @@ export default function Room({ scene, spines, wave, entries, now, stickies, card
     const drag = useRef<{ id: string; comp: Comp; sx: number; sy: number; ox: number; oy: number; lx: number; ly: number; lt: number; vx: number; vy: number; on: boolean; el: HTMLElement; pid: number; pm: [number, number]; flips: number[] } | null>(null);
     const suppress = useRef<{ id: string; until: number } | null>(null);
 
-    const shown = (o: SceneObject) => !o.when || (o.when === "late" && !!ist?.late) || (o.when === "weekend" && !!ist?.weekend);
+    const shown = (o: SceneObject) => !o.when || (o.when === "late" && !!ist?.late) || (o.when === "weekend" && !!ist?.weekend) || (o.when === "exam" && !!exam);
 
     const visibleComp = (): Comp => {
         const el = root.current?.querySelector<HTMLElement>(".stage-portrait");
@@ -430,7 +446,7 @@ export default function Room({ scene, spines, wave, entries, now, stickies, card
     const burnScreen = useCallback(() => measureScreen(visibleComp()), []);
 
     /* ---------- night outside, lamp off: dim the room and point at the lamp ---------- */
-    const darkRoom = !!ist?.dark && theme === "day" && !burn && !os;
+    const darkRoom = !!ist && sky === "night" && theme === "day" && !burn && !os;
     useEffect(() => {
         if (!darkRoom) return;
         const measure = () => {
@@ -451,6 +467,11 @@ export default function Room({ scene, spines, wave, entries, now, stickies, card
         if (ist?.late) findEgg("late");
         if (ist?.weekend) findEgg("weekend");
     }, [ist?.late, ist?.weekend]);
+
+    useEffect(() => {
+        if (wet) findEgg("rain");
+        if (festival?.today) findEgg("festival");
+    }, [wet, festival?.today]);
 
     /* ---------- the Poké Ball ---------- */
     const openPokeball = () => {
@@ -515,17 +536,18 @@ export default function Room({ scene, spines, wave, entries, now, stickies, card
         } else if (o.kind === "theme") toggleLamp();
         else if (o.kind === "pokeball") openPokeball();
         else if (o.kind === "toy") tosser.current?.hop(`${visibleComp()}:${o.id}`);
-        else if (o.kind === "rain") setRain((r) => !r);
+        else if (o.kind === "rain") setRainSwitch(!rain);
         else if (o.kind === "music") toggleMusic();
         else if (o.kind === "egg") flyPlane();
     };
 
     const labelFor = (o: SceneObject) => {
         if (o.kind === "theme") return `${o.label} (lamp ${theme === "night" ? "on" : "off"})`;
-        if (o.kind === "rain") return `${o.label} (${rain ? "on" : "off"})`;
+        if (o.kind === "rain") return weather ? `Bengaluru right now: ${weather.temp}°, ${describe(weather.code)} (rain ${rain ? "on" : "off"})` : `${o.label} (rain ${rain ? "on" : "off"})`;
         if (o.kind === "music") return scene.music.src ? `${o.label} (${music ? "playing" : "off"})` : `${o.label} (no track yet)`;
         if (o.kind === "external") return `${o.label} (opens in a new tab)`;
         if (o.id === "clock") return `${o.label}: ${ist?.hhmm ?? "--:--"} IST`;
+        if (o.id === "exam" && exam) return `${exam.name} exam ${examWhen}: open the learning log`;
         if (o.id === "mug" && ist?.weekend) return "Filter coffee (it's the weekend)";
         return o.label;
     };
@@ -555,17 +577,26 @@ export default function Room({ scene, spines, wave, entries, now, stickies, card
             case "lamp":
                 return <Lamp />;
             case "window":
-                return <Window sky={sky} uid={comp} />;
+                return (
+                    <Window
+                        uid={comp}
+                        out={{ sky, cloud: weather?.cloud ?? 0, fog: !!weather && isFog(weather.code), storm: rain && !!weather && isStorm(weather.code), moon: ist ? moonPhase() : 0.5 }}
+                    >
+                        {festival && <Decor look={festival.look} night={sky === "night"} />}
+                    </Window>
+                );
             case "speaker":
                 return <Speaker />;
             case "mug":
                 return <Mug filter={!!ist?.weekend} />;
             case "clock":
-                return <Clock hhmm={ist?.hhmm ?? "--:--"} sub={ist?.late ? "awake yet?" : `${(ist?.weekday ?? "").toLowerCase()} · IST`} />;
+                return <Clock hhmm={ist?.hhmm ?? "--:--"} sub={ist?.late ? "awake yet?" : festival?.today ? festival.name! : `${(ist?.weekday ?? "").toLowerCase()} · IST`} />;
             case "coffee":
                 return <NightCoffee />;
             case "weekend":
                 return <WeekendNote />;
+            case "exam":
+                return exam ? <ExamNote name={exam.name} when={examWhen} /> : null;
             case "dontopen":
                 return <DontOpen />;
             case "pokeball":
@@ -727,7 +758,15 @@ export default function Room({ scene, spines, wave, entries, now, stickies, card
             {darkRoom && <DarkRoom lamp={lampRect} />}
             {burn && <Burnout screen={burnScreen} onDone={endBurn} />}
             {saver && !os && !burn && <Screensaver onWake={wake} />}
-            <p className="room-hint">{os ? "Esc or ⏻ closes the laptop. Alt+1 to 4 switches workspaces." : "Click an object, or Tab through them. The lamp switches light and dark."}</p>
+            <p className="room-hint">
+                {os ? "Esc or ⏻ closes the laptop. Alt+1 to 4 switches workspaces." : "Click an object, or Tab through them. The lamp switches light and dark."}
+                {weather && !os && (
+                    <>
+                        {" "}
+                        Weather by <a href="https://open-meteo.com/">Open-Meteo</a>.
+                    </>
+                )}
+            </p>
         </div>
     );
 }

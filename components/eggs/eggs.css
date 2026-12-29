@@ -215,19 +215,85 @@
     margin-inline: auto;
 }
 
-.egg-list {
+/* ---------- badges ---------- */
+.badge-wall {
     list-style: none;
     padding: 0;
-    margin: 1rem auto 0;
-    max-width: 30rem;
-    text-align: left;
+    margin: 1.4rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 1.6rem 1rem;
 }
 
-.egg-list li {
-    padding: 0.2rem 0;
-    border-bottom: 1px dashed var(--rule);
+.badge-wall li {
+    margin: 0;
+    text-align: center;
 }
 
-.egg-list li.got span[aria-hidden] {
-    color: var(--accent);
+.badge-wall p {
+    margin: 0.4rem 0 0;
+    line-height: 1.35;
+}
+
+.medal {
+    width: 5.4rem;
+    height: 5.4rem;
+    display: block;
+    margin: 0 auto;
+}
+
+.medal path {
+    fill: none;
+    stroke: var(--black);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.medal.locked path {
+    stroke: var(--muted);
+    opacity: 0.55;
+}
+
+.medal .rim-room { fill: var(--amber); }
+.medal .rim-play { fill: var(--brick); }
+.medal .rim-study { fill: var(--teal); }
+.medal .face { fill: var(--cream); }
+.medal.locked circle { fill: var(--rule); }
+.medal.locked .face { fill: var(--surface); }
+
+.badge-toast {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    max-width: calc(100vw - 2rem);
+    padding: 0.6rem 1rem 0.6rem 0.7rem;
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--rule);
+    text-decoration: none;
+    box-shadow: 0 6px 0 rgb(0 0 0 / 0.18);
+    animation: toast-in 0.35s ease-out;
+}
+
+.badge-toast .medal {
+    width: 3.2rem;
+    height: 3.2rem;
+    margin: 0;
+}
+
+.badge-toast strong {
+    display: block;
+}
+
+@keyframes toast-in {
+    from { transform: translateY(1.5rem); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-toast { animation: none; }
 }

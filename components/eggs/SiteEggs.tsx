@@ -5,6 +5,7 @@
  *  - ` opens a drop-down mini shell (also from inside the laptop's terminal)
  *  - ↑↑↓↓←→←→BA toggles a green CRT / oscilloscope theme
  *  - a note in the DevTools console pointing at /found-it/
+ *  - says so when a badge is earned (see /badges/)
  *  - counts time on the site today (IST) for the notes-page timer
  */
 
@@ -15,6 +16,7 @@ import { safeStorage, setStorage } from "@/lib/browser";
 import { findEgg } from "@/lib/eggs";
 import { istDate } from "@/lib/ist";
 import { BASE } from "@/lib/site";
+import BadgeToast from "./BadgeToast";
 import "./eggs.css";
 
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
@@ -105,36 +107,40 @@ export default function SiteEggs({ projects }: { projects: ShellProject[] }) {
         return () => clearInterval(id);
     }, []);
 
-    if (!shell) return null;
     return (
-        <div
-            className="mini-shell"
-            role="dialog"
-            aria-label="Mini shell"
-            onKeyDown={(e) => {
-                if (e.key === "Escape") {
-                    e.stopPropagation();
-                    setShell(false);
-                }
-            }}
-        >
-            <div className="mini-shell-bar">
-                <span>~ mini shell</span>
-                <button type="button" onClick={() => setShell(false)} aria-label="Close the mini shell">
-                    ` close
-                </button>
-            </div>
-            <Shell
-                className="mini-shell-body"
-                projects={projects}
-                active
-                greeting={GREETING}
-                onClose={() => setShell(false)}
-                onOpen={(t) => {
-                    setShell(false);
-                    router.push(t);
-                }}
-            />
-        </div>
+        <>
+            <BadgeToast />
+            {shell && (
+                <div
+                    className="mini-shell"
+                    role="dialog"
+                    aria-label="Mini shell"
+                    onKeyDown={(e) => {
+                        if (e.key === "Escape") {
+                            e.stopPropagation();
+                            setShell(false);
+                        }
+                    }}
+                >
+                    <div className="mini-shell-bar">
+                        <span>~ mini shell</span>
+                        <button type="button" onClick={() => setShell(false)} aria-label="Close the mini shell">
+                            ` close
+                        </button>
+                    </div>
+                    <Shell
+                        className="mini-shell-body"
+                        projects={projects}
+                        active
+                        greeting={GREETING}
+                        onClose={() => setShell(false)}
+                        onOpen={(t) => {
+                            setShell(false);
+                            router.push(t);
+                        }}
+                    />
+                </div>
+            )}
+        </>
     );
 }

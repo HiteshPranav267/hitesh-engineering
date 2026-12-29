@@ -158,6 +158,17 @@ export const getSkills = () => readYaml<{ groups: SkillGroup[] }>("skills.yaml")
 export const getRepos = () => (JSON.parse(fs.readFileSync(path.join(CONTENT, "github.json"), "utf8")) as { repos: Repo[] }).repos;
 export const getNotes = () => readYaml<{ subjects: NoteSubject[] }>("notes.yaml").subjects;
 
+/** Size of each note PDF in bytes, by its stem. */
+export const getNoteSizes = (): Record<string, number> =>
+    Object.fromEntries(
+        getNotes().flatMap((s) =>
+            s.files.map((f): [string, number] => {
+                const file = `public/notes/${f.pdf}`;
+                return [f.stem, fs.existsSync(/* turbopackIgnore: true */ file) ? fs.statSync(/* turbopackIgnore: true */ file).size : 0];
+            }),
+        ),
+    );
+
 export const GROUP_TITLES: Record<Project["group"], string> = {
     rtl: "RTL design & verification",
     tools: "Hardware tools",

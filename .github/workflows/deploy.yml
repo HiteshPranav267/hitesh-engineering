@@ -49,6 +49,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      # If Google's calendar is down, the build carries on with the committed content/festivals.json.
+      - name: Fetch festival dates
+        run: npm run festivals:sync
+        continue-on-error: true
+
       - name: Build Next.js static site
         run: npm run build
 

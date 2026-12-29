@@ -2,27 +2,46 @@
 
 import { useState } from "react";
 import data from "@/content/commute.json";
+import { findEgg } from "@/lib/eggs";
 
 type Way = "metro" | "cab";
-interface Trip {
+type Mode = "time" | "money";
+interface Question {
     from: string;
     to: string;
     km: number;
     best: string;
+}
+interface Trip extends Question {
     minutes: { metro: number; cab: number; bus: number };
     rides: { metro: string[]; bus: string[] };
 }
+/** Three people between two metro stations, in rupees for all of them. */
+interface Price extends Question {
+    cost: { metro: number; cab: number };
+    /** Stations from start to end, which is what the ticket goes by. */
+    stops: number;
+    rides: string[];
+}
 
 const TRIPS = data.trips as Trip[];
+const PRICES = data.prices as Price[];
 const PLACES = data.places as unknown as Record<string, [number, number]>;
+const STATIONS = data.stations as unknown as Record<string, [number, number]>;
 const LINES = data.lines as unknown as { name: string; colour: string; path: [number, number][] }[];
 const ROUNDS = 6;
-const WAYS: { id: Way; label: string }[] = [
-    { id: "metro", label: "Metro" },
-    { id: "cab", label: "Cab or auto" },
-];
+const WAYS: Record<Mode, { id: Way; label: string }[]> = {
+    time: [
+        { id: "metro", label: "Metro" },
+        { id: "cab", label: "Cab or auto" },
+    ],
+    money: [
+        { id: "metro", label: "Three metro tickets" },
+        { id: "cab", label: "One auto" },
+    ],
+};
 
-const every = [...Object.values(PLACES), ...LINES.flatMap((l) => l.path)];
+const every = [...Object.values(PLACES), ...Object.values(STATIONS), ...LINES.flatMap((l) => l.path)];
 const edge = (f: (...n: number[]) => number, i: 0 | 1) => f(...every.map((p) => p[i]));
 const BOX = [edge(Math.min, 0) - 12, edge(Math.min, 1) - 14, edge(Math.max, 0) - edge(Math.min, 0) + 24, edge(Math.max, 1) - edge(Math.min, 1) + 28];
 
@@ -36,9 +55,9 @@ function shuffle<T>(list: T[]): T[] {
 }
 
 /** Six trips with two, three or four cab answers, so there is no pattern to lean on. */
-function deal(): Trip[] {
+function deal<T extends Question>(from: T[]): T[] {
     const cabs = 2 + Math.floor(Math.random() * 3);
-    const pick = (best: Way, n: number) => shuffle(TRIPS.filter((t) => t.best === best)).slice(0, n);
+    const pick = (best: Way, n: number) => shuffle(from.filter((t) => t.best === best)).slice(0, n);
     return shuffle([...pick("cab", cabs), ...pick("metro", ROUNDS - cabs)]);
 }
 
@@ -55,18 +74,43 @@ function Pin({ name, at, other }: { name: string; at: [number, number]; other: [
     );
 }
 
+function Bars({ rows, best }: { rows: { id: string; label: string; value: number; text: string }[]; best: string }) {
+    const most = Math.max(...rows.map((r) => r.value));
+    return (
+        <dl className="commute-bars">
+            {rows.map((r) => (
+                <div key={r.id}>
+                    <dt>{r.label}</dt>
+                    <dd>
+                        <span className={r.id === best ? "bar best" : "bar"} style={{ width: `${(r.value / most) * 70}%` }} />
+                        {r.text}
+                    </dd>
+                </div>
+            ))}
+        </dl>
+    );
+}
+
 export default function CommuteGame() {
-    const [trips, setTrips] = useState<Trip[]>([]);
+    const [mode, setMode] = useState<Mode>("time");
+    const [trips, setTrips] = useState<(Trip | Price)[]>([]);
     const [picks, setPicks] = useState<Way[]>([]);
     const [round, setRound] = useState(0);
     const trip = trips[round];
     const pick = picks[round];
     const right = picks.filter((p, i) => p === trips[i].best).length;
 
-    const start = () => {
-        setTrips(deal());
+    const start = (m: Mode) => {
+        setMode(m);
+        setTrips(m === "time" ? deal(TRIPS) : deal(PRICES));
         setPicks([]);
         setRound(0);
+    };
+
+    const choose = (w: Way) => {
+        const next = [...picks, w];
+        setPicks(next);
+        if (next.length === ROUNDS && next.every((x, i) => x === trips[i].best)) findEgg("commute");
     };
 
     if (!trips.length || round >= ROUNDS)
@@ -77,17 +121,22 @@ export default function CommuteGame() {
                         <strong>
                             {right} of {ROUNDS} right.
                         </strong>{" "}
-                        {right === ROUNDS ? "You clearly live here." : right >= 4 ? "Good sense of the city." : "Bengaluru traffic is hard to guess."}
+                        {right === ROUNDS ? "You clearly live here." : right >= 4 ? "Good sense of the city." : mode === "time" ? "Bengaluru traffic is hard to guess." : "The meter is hard to guess."}
                     </p>
                 )}
-                <button type="button" className="tool-button" onClick={start}>
-                    {round ? "Play again" : "Start"}
-                </button>
+                <div className="commute-ways">
+                    <button type="button" className="tool-button" onClick={() => start("time")}>
+                        Which is faster?
+                    </button>
+                    <button type="button" className="tool-button" onClick={() => start("money")}>
+                        Which is cheaper?
+                    </button>
+                </div>
             </div>
         );
 
-    const slowest = Math.max(...Object.values(trip.minutes));
-    const [a, b] = [PLACES[trip.from], PLACES[trip.to]];
+    const spots = mode === "time" ? PLACES : STATIONS;
+    const [a, b] = [spots[trip.from], spots[trip.to]];
     return (
         <div className="commute">
             <svg viewBox={BOX.join(" ")} role="img" aria-label={`Map of the metro lines with ${trip.from} and ${trip.to} marked`}>
@@ -105,31 +154,48 @@ export default function CommuteGame() {
                 <h3>
                     {trip.from} to {trip.to}
                 </h3>
-                <p>{trip.km} km by road, leaving around 9 on a weekday morning. What gets you there first?</p>
+                <p>{mode === "time" ? `${trip.km} km by road, leaving around 9 on a weekday morning. What gets you there first?` : `${trip.km} km by road, and there are three of you. What costs less in all?`}</p>
                 <div className="commute-ways">
-                    {WAYS.map((w) => (
-                        <button key={w.id} type="button" className="tool-button" disabled={!!pick} aria-pressed={pick === w.id} onClick={() => setPicks([...picks, w.id])}>
+                    {WAYS[mode].map((w) => (
+                        <button key={w.id} type="button" className="tool-button" disabled={!!pick} aria-pressed={pick === w.id} onClick={() => choose(w.id)}>
                             {w.label}
                         </button>
                     ))}
                 </div>
                 {pick && (
                     <div role="status">
-                        <p>
-                            <strong>{pick === trip.best ? "Right." : "No."}</strong> The {trip.best} wins by {Math.abs(trip.minutes.metro - trip.minutes.cab)} minutes.
-                        </p>
-                        <dl className="commute-bars">
-                            {(["metro", "cab", "bus"] as const).map((w) => (
-                                <div key={w}>
-                                    <dt>{w === "bus" ? "Bus only" : WAYS.find((x) => x.id === w)!.label}</dt>
-                                    <dd>
-                                        <span className={w === trip.best ? "bar best" : "bar"} style={{ width: `${(trip.minutes[w] / slowest) * 70}%` }} />
-                                        {trip.minutes[w]} min
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
-                        <p className="meta">By metro: {trip.rides.metro.join(", then ")}.</p>
+                        {"minutes" in trip ? (
+                            <>
+                                <p>
+                                    <strong>{pick === trip.best ? "Right." : "No."}</strong> The {trip.best} wins by {Math.abs(trip.minutes.metro - trip.minutes.cab)} minutes.
+                                </p>
+                                <Bars
+                                    best={trip.best}
+                                    rows={[
+                                        { id: "metro", label: "Metro", value: trip.minutes.metro, text: `${trip.minutes.metro} min` },
+                                        { id: "cab", label: "Cab or auto", value: trip.minutes.cab, text: `${trip.minutes.cab} min` },
+                                        { id: "bus", label: "Bus only", value: trip.minutes.bus, text: `${trip.minutes.bus} min` },
+                                    ]}
+                                />
+                                <p className="meta">By metro: {trip.rides.metro.join(", then ")}.</p>
+                            </>
+                        ) : (
+                            <>
+                                <p>
+                                    <strong>{pick === trip.best ? "Right." : "No."}</strong> {trip.best === "metro" ? "The metro" : "The auto"} saves the three of you ₹{Math.abs(trip.cost.metro - trip.cost.cab)}.
+                                </p>
+                                <Bars
+                                    best={trip.best}
+                                    rows={[
+                                        { id: "metro", label: "Metro", value: trip.cost.metro, text: `₹${trip.cost.metro}` },
+                                        { id: "cab", label: "Auto", value: trip.cost.cab, text: `₹${trip.cost.cab}` },
+                                    ]}
+                                />
+                                <p className="meta">
+                                    By metro: ₹{trip.cost.metro / 3} each for {trip.stops} stations, {trip.rides.join(", then ")}.{trip.best === "cab" ? " The auto price is for one that runs on the meter, if you can find it." : ""}
+                                </p>
+                            </>
+                        )}
                         <button type="button" className="tool-button" onClick={() => setRound(round + 1)}>
                             {round + 1 < ROUNDS ? "Next trip" : "See the score"}
                         </button>

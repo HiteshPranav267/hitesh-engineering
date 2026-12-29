@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Shantell_Sans } from "next/font/google";
 import NavTrail from "@/components/NavTrail";
+import OfflineKeeper from "@/components/OfflineKeeper";
 import SiteEggs from "@/components/eggs/SiteEggs";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {children}
                 <SiteFooter profile={profile} />
                 <NavTrail />
+                <OfflineKeeper />
                 <SiteEggs projects={shellProjects} />
             </body>
         </html>

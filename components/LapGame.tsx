@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { safeStorage, setStorage, useBrowserValue } from "@/lib/browser";
+import { findEgg } from "@/lib/eggs";
 import { Race, WORLD, type Controls, type Ghost } from "@/lib/lapgame";
 
 const KEY = "lap-best";
@@ -43,6 +44,8 @@ export default function LapGame({ times }: { times: LapTimes }) {
         const old = saved();
         const r = new Race(old?.time ?? null, old?.ghost ?? null, (time, isBest, ghost) => {
             setLast({ time, best: isBest });
+            findEgg("lap");
+            if (time < target) findEgg("lap-fast");
             if (isBest) setStorage("local", KEY, JSON.stringify({ time, ghost }));
         });
         race.current = r;
@@ -74,7 +77,7 @@ export default function LapGame({ times }: { times: LapTimes }) {
             cancelAnimationFrame(frame);
             ro.disconnect();
         };
-    }, [running]);
+    }, [running, target]);
 
     const stop = () => {
         keys.current = { left: false, right: false, go: false, brake: false };

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { findEgg } from "@/lib/eggs";
 import { clearDone, dayOf, setDone, topicKey, useDone, type Done } from "@/lib/progress";
 import type { TopicIndexSubject } from "@/lib/topics";
 
@@ -50,6 +51,10 @@ function Subject({ s, done }: { s: TopicIndexSubject; done: Done }) {
     const [open, setOpen] = useState(false);
     const total = s.units.reduce((n, u) => n + u.topics.length, 0);
     const n = s.units.reduce((sum, u) => sum + doneIn(u, done), 0);
+    const finished = total > 0 && n === total;
+    useEffect(() => {
+        if (finished) findEgg("subject");
+    }, [finished]);
     return (
         <li>
             <details onToggle={(e) => setOpen(e.currentTarget.open)}>

@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BackLink from "@/components/BackLink";
 import NotesReader from "@/components/NotesReader";
+import SaveOffline from "@/components/SaveOffline";
 import StudyTimer from "@/components/eggs/StudyTimer";
-import { getNotes } from "@/lib/content";
+import { getNotes, getNoteSizes } from "@/lib/content";
+import { offlineFiles } from "@/lib/offline-files";
 import { preview } from "@/lib/preview";
 
 export const dynamicParams = false;
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ subject: 
     if (!s) return { title: "Notes" };
     return preview({
         title: `${s.name ?? s.subject} notes`,
-        description: `${s.pages} pages in ${s.files.length} ${s.files.length === 1 ? "PDF" : "PDFs"}, with a topic index. Year ${s.year}, ECE at PES University.`,
+        description: `${s.pages} pages in ${s.files.length} ${s.files.length === 1 ? "PDF" : "PDFs"}, with a topic index. Readable offline. Year ${s.year}, ECE at PES University.`,
         path: `notes/${s.slug}/`,
         card: `notes-${s.slug}`,
     });
@@ -29,6 +31,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
     const { subject } = await params;
     const s = getNotes().find((x) => x.slug === subject);
     if (!s) notFound();
+    const offline = offlineFiles(s.slug, s.files, getNoteSizes());
     const revised = s.files.map((f) => f.revised).sort().at(-1);
     return (
         <main id="main" className="page">
@@ -44,8 +47,14 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
                     {s.name && `${s.name} · `}
                     {s.pages} handwritten pages · last revised {revised}
                 </p>
+                <p className="subject-offline">
+                    <SaveOffline files={offline} what={s.files.length > 1 ? "the whole subject" : ""} />{" "}
+                    <Link className="meta" href="/offline/">
+                        How offline works
+                    </Link>
+                </p>
             </div>
-            <NotesReader files={s.files} />
+            <NotesReader slug={s.slug} files={s.files} offline={offline} />
         </main>
     );
 }

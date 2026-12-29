@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
 import { safeStorage, setStorage, useBrowserValue } from "@/lib/browser";
 import { EGGS, findEgg, foundEggs } from "@/lib/eggs";
@@ -46,18 +47,11 @@ export default function FoundIt() {
             </p>
             {on && <p className="meta">Badge earned {on}. It lives in this browser only.</p>}
             <h2>
-                Easter eggs: {have.length} / {EGGS.length}
+                Badges: {have.length} / {EGGS.length}
             </h2>
-            <ul className="egg-list">
-                {EGGS.map((e) => {
-                    const got = have.includes(e.id);
-                    return (
-                        <li key={e.id} className={got ? "got" : undefined}>
-                            <span aria-hidden="true">{got ? "●" : "○"}</span> {got ? e.name : <span className="meta">??? — {e.hint}</span>}
-                        </li>
-                    );
-                })}
-            </ul>
+            <p>
+                <Link href="/badges/">See them all</Link>
+            </p>
         </div>
     );
 }

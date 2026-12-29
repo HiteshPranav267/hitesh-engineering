@@ -61,7 +61,8 @@ export default function Home() {
                     ))}
                 </ul>
                 <p className="meta" style={{ marginTop: "0.8rem" }}>
-                    <Link href="/experience/">Full timeline</Link> · <Link href="/cv/">CV</Link> · <Link href="/notes/">Handwritten notes</Link> · <Link href="/library/">Library</Link>
+                    <Link href="/experience/">Full timeline</Link> · <Link href="/cv/">CV</Link> · <Link href="/notes/">Handwritten notes</Link> · <Link href="/library/">Library</Link> · <Link href="/offline/">Notes offline</Link> · <Link href="/play/">Games</Link> ·{" "}
+                    <Link href="/badges/">Badges</Link>
                 </p>
             </section>
         </main>

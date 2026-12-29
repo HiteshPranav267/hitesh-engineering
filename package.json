@@ -7,11 +7,13 @@
     "predev": "node scripts/copy-vendor.mjs",
     "build": "next build",
     "prebuild": "node scripts/copy-vendor.mjs",
+    "postbuild": "node scripts/offline.mjs",
     "serve": "node scripts/serve-out.mjs",
     "lint": "eslint",
     "notes:build": "python scripts/notes/build.py",
     "github:sync": "node scripts/github-projects.mjs",
     "guestbook:sync": "node scripts/guestbook.mjs",
+    "festivals:sync": "node scripts/festivals.mjs",
     "cv:pdf": "node scripts/cv-pdf.mjs",
     "previews": "node scripts/previews.mjs"
   },

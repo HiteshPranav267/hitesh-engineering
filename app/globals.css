@@ -541,6 +541,7 @@ main.page {
 }
 
 .commute-bars .bar {
+    flex: none;
     height: 0.8rem;
     background: var(--rule);
 }
@@ -1134,6 +1135,377 @@ dl.facts dd {
         max-height: 82vh;
         overflow-y: auto;
     }
+}
+
+/* ---------- continue reading, exams, offline ---------- */
+
+.continue h2 {
+    font-size: 1.1rem;
+    margin: 1.4rem 0 0.2rem;
+}
+
+.continue ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.reader-resume,
+.exam-line,
+.exam-add,
+.subject-offline {
+    margin: 0.8rem 0;
+}
+
+.exams {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.exam {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.exam-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
+}
+
+.exam-head h3 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.exam p {
+    margin: 0.3rem 0;
+}
+
+.exam progress,
+.save-offline progress {
+    appearance: none;
+    height: 0.6rem;
+    border: 0;
+    background: var(--rule);
+}
+
+.exam progress {
+    width: min(100%, 24rem);
+}
+
+.save-offline progress {
+    width: 7rem;
+}
+
+.exam progress::-webkit-progress-bar,
+.save-offline progress::-webkit-progress-bar {
+    background: var(--rule);
+}
+
+.exam progress::-webkit-progress-value,
+.save-offline progress::-webkit-progress-value {
+    background: var(--teal);
+}
+
+.exam progress::-moz-progress-bar,
+.save-offline progress::-moz-progress-bar {
+    background: var(--teal);
+}
+
+.exam-form {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    margin-top: 1rem;
+}
+
+.exam-form > label {
+    display: grid;
+    gap: 0.2rem;
+    max-width: 100%;
+}
+
+.exam-form fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.exam-form fieldset label {
+    display: block;
+    padding: 0.15rem 0;
+}
+
+.exam-form select,
+.exam-form input[type="date"] {
+    font: inherit;
+    max-width: 100%;
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--rule);
+    padding: 0.35rem;
+}
+
+.save-offline {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.7rem;
+}
+
+.saved-mark {
+    font-size: 0.95rem;
+}
+
+.offline-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    margin: 1.4rem 0;
+    padding: 0.9rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+}
+
+.offline-banner p {
+    margin: 0;
+}
+
+.offline-note {
+    padding: 0.7rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+}
+
+.offline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.offline-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+/* ---------- logic puzzles ---------- */
+
+.logic-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1.4rem 0;
+    padding: 0;
+}
+
+.logic-list li,
+.offline-list li,
+.exams li {
+    margin: 0;
+}
+
+.logic-list button {
+    font: inherit;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--fg);
+    cursor: pointer;
+}
+
+.logic-list .done {
+    background: var(--teal);
+    color: var(--black);
+}
+
+:root[data-theme="night"] .logic-list .done {
+    color: var(--cream);
+}
+
+.logic-list [aria-current] {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.logic h2 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.logic-split {
+    display: grid;
+    gap: 1.4rem;
+    margin-top: 1rem;
+}
+
+@media (min-width: 60rem) {
+    .logic-split {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+    }
+}
+
+.logic-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.8rem;
+    margin-bottom: 0.7rem;
+}
+
+.logic-tools .text-button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.logic-board {
+    display: block;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.logic-board text {
+    fill: var(--fg);
+    font-size: 12.5px;
+}
+
+.logic-board .wire {
+    fill: none;
+    stroke-width: 2.6;
+    pointer-events: none;
+}
+
+.logic-board .wire.zero { stroke: var(--muted); opacity: 0.6; }
+.logic-board .wire.one { stroke: var(--accent); stroke-width: 3.4; }
+.logic-board .wire.open { stroke: var(--muted); stroke-dasharray: 5 5; }
+
+.logic-board .gate {
+    cursor: grab;
+    touch-action: none;
+}
+
+.logic-board .gate-body {
+    fill: var(--bg);
+    stroke: var(--fg);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+
+.logic-board .gate-lead {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 1.8;
+}
+
+.logic-board .gate text {
+    font-size: 9.5px;
+}
+
+.logic-board .gate .small {
+    font-size: 7.5px;
+}
+
+.logic-board .picked .gate-body {
+    stroke: var(--accent);
+    stroke-width: 3;
+}
+
+.logic-board .pin {
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.logic-board .dot { fill: var(--fg); }
+.logic-board .pin.ready .dot { fill: var(--teal); r: 7px; }
+.logic-board .pin.armed .dot { fill: var(--accent); r: 7px; }
+
+.logic-board .logic-in {
+    cursor: pointer;
+}
+
+.logic-board .logic-in rect,
+.logic-board .logic-out circle {
+    fill: var(--bg);
+    stroke: var(--fg);
+    stroke-width: 1.5;
+}
+
+.logic-board .logic-in.one rect,
+.logic-board .logic-out.one circle {
+    fill: var(--amber);
+}
+
+.logic-board .one .bit {
+    fill: var(--black);
+}
+
+.logic-board .bit {
+    font-size: 15px;
+}
+
+.logic-board g:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+}
+
+.logic-board g:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.logic-table {
+    overflow-x: auto;
+}
+
+.logic-table table {
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.logic-table th,
+.logic-table td {
+    padding: 0.2rem 0.55rem;
+    text-align: center;
+    font-weight: 400;
+}
+
+.logic-table th {
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+}
+
+.logic-table .out {
+    background: var(--surface);
+}
+
+.logic-table tbody tr {
+    cursor: pointer;
+}
+
+.logic-table .live td {
+    box-shadow: inset 0 -2px 0 var(--amber);
+}
+
+.logic-table .wrong {
+    color: var(--muted);
+}
+
+.logic-status {
+    min-height: 2.4rem;
 }
 
 /* ---------- CV ---------- */
