@@ -18,6 +18,14 @@ export default function ProjectsPage() {
                     ))}
                 </ul>
             </section>
+            <section className="section" aria-labelledby="h-tools">
+                <h2 id="h-tools">Hardware tools</h2>
+                <ul className="entries">
+                    {projectsByGroup("tools").map((p) => (
+                        <ProjectEntry key={p.slug} p={p} />
+                    ))}
+                </ul>
+            </section>
             <section className="section" aria-labelledby="h-ml">
                 <h2 id="h-ml">ML &amp; signals</h2>
                 <ul className="entries compact">

@@ -21,6 +21,16 @@ export default function ProjectEntry({ p, compact = false }: { p: Project; compa
                     <strong>{m.value}</strong> {m.label}
                 </p>
             ))}
+            {p.links.length > 0 && (
+                <p className="metric-line">
+                    {p.links.map((l, i) => (
+                        <span key={l.url}>
+                            {i > 0 && " · "}
+                            <a href={l.url}>{l.label}</a>
+                        </span>
+                    ))}
+                </p>
+            )}
         </li>
     );
 }

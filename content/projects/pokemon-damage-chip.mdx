@@ -1,0 +1,40 @@
+---
+title: Pokémon Damage Chip
+group: rtl
+order: 3
+period: December 2026
+stack: [SystemVerilog, Rust, Verilator, LibreLane, SKY130]
+repo: https://github.com/HiteshPranav267/pokemon-damage-chip
+links:
+  - label: Live page
+    url: https://hiteshpranav267.github.io/pokemon-damage-chip/
+  - label: Manual (PDF)
+    url: https://github.com/HiteshPranav267/pokemon-damage-chip/blob/main/docs/Damage_Chip_Manual.pdf
+scope_source: pokemon-damage-chip/README.md
+scope: "Unofficial fan project, with no official artwork. Tested, not proved. Blocks without pads, never manufactured. Some slew and fanout limits are still exceeded, and voltage drop was not properly checked."
+metrics:
+  - value: "125×"
+    label: "the throughput for 11 times the cell area, fast version against small"
+    source: pokemon-damage-chip/README.md
+  - value: "0"
+    label: "DRC, LVS, setup and hold errors in both layouts at 100 MHz"
+    source: pokemon-damage-chip/README.md
+sources: [pokemon-damage-chip/README.md]
+images:
+  - src: projects/pokemon-damage-chip.webp
+    caption: "The page: the small chip fights the fast one. Tap a damage number to see how it was worked out."
+  - src: projects/pokemon-layouts.webp
+    caption: "Both finished layouts at the same scale."
+docs:
+  - label: Design notes
+    file: notes.md
+  - label: Manual
+    file: Damage_Chip_Manual.pdf
+---
+
+
+## Facts
+
+- The Gen 1 Pokémon damage formula as a digital block, taken from a Rust model to GDS twice: a bit-serial version (124 cycles per answer) and a 37-stage pipeline (one answer per cycle).
+- Both were compared with the model on 138,240 corner cases and at least 300,000 random inputs, and the testbench ran again on the routed netlists.
+- One lesson: Yosys read one line differently from Verilator and removed almost the whole fast version, which DRC and LVS would not have noticed. The tests now run on the synthesised gates too.

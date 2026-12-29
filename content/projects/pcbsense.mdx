@@ -1,0 +1,30 @@
+---
+title: PCBSense
+group: tools
+order: 1
+period: December 2026
+stack: [Python, Shapely, KiCad, JavaScript]
+repo: https://github.com/HiteshPranav267/pcbsense
+links:
+  - label: Live page
+    url: https://hiteshpranav267.github.io/pcbsense/
+  - label: Manual (PDF)
+    url: https://github.com/HiteshPranav267/pcbsense/blob/main/docs/PCBSense_User_Manual.pdf
+scope_source: pcbsense/README.md
+scope: "Checks ground gaps only, so far. It is an early warning and not a sign-off. The findings on the demo boards were judged from drawings, not measured on a bench."
+metrics:
+  - value: "20 of 20"
+    label: "ground gaps reported on KiCad's 13 demo boards had copper missing at that spot. 3 of them were not worth acting on"
+    source: pcbsense/README.md
+sources: [pcbsense/README.md]
+images:
+  - src: projects/pcbsense.webp
+    caption: "The page: a signal crosses a slot in the ground copper, and its return current has to walk around it."
+---
+
+
+## Facts
+
+- An open-source checker for finished KiCad boards. It finds fast signals that cross a gap in their ground plane, which a normal design rule check does not report.
+- Each finding says what is wrong, why it matters, how to fix it and how to test it on the bench.
+- Runs in the browser or on your own computer. The board file is never uploaded.

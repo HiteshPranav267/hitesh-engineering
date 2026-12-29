@@ -5,6 +5,7 @@ import { formatRange, getExperience, getProfile, projectsByGroup } from "@/lib/c
 export default function Home() {
     const profile = getProfile();
     const rtl = projectsByGroup("rtl");
+    const tools = projectsByGroup("tools");
     const ml = projectsByGroup("ml");
     const experience = getExperience().filter((e) => e.calendar !== "none");
     return (
@@ -19,6 +20,15 @@ export default function Home() {
                 <h2 id="h-rtl">RTL design &amp; verification</h2>
                 <ul className="entries">
                     {rtl.map((p) => (
+                        <ProjectEntry key={p.slug} p={p} />
+                    ))}
+                </ul>
+            </section>
+
+            <section className="section" aria-labelledby="h-tools">
+                <h2 id="h-tools">Hardware tools</h2>
+                <ul className="entries">
+                    {tools.map((p) => (
                         <ProjectEntry key={p.slug} p={p} />
                     ))}
                 </ul>

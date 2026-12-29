@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BackLink from "@/components/BackLink";
 import Mdx from "@/components/Mdx";
-import { getProjects } from "@/lib/content";
+import { getProjects, GROUP_TITLES } from "@/lib/content";
 import { asset } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -26,7 +26,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     return (
         <main id="main" className="page">
             <BackLink parent={{ href: "/projects/", label: "projects" }} />
-            <p className="meta">{p.group === "rtl" ? "RTL design & verification" : "ML & signals"}{p.period ? ` · ${p.period}` : ""}</p>
+            <p className="meta">{GROUP_TITLES[p.group]}{p.period ? ` · ${p.period}` : ""}</p>
             <h1 style={{ marginTop: "0.4rem" }}>{p.title}</h1>
             <dl className="facts">
                 <dt>Stack</dt>

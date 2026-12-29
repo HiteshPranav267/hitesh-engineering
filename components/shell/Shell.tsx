@@ -12,7 +12,7 @@ import "./shell.css";
 export interface ShellProject {
     slug: string;
     title: string;
-    group: "rtl" | "ml" | "archive";
+    group: "rtl" | "tools" | "ml" | "archive";
 }
 
 export type Line = { kind: "cmd"; text: string } | { kind: "out"; node: ReactNode };

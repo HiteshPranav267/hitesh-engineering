@@ -1,0 +1,40 @@
+---
+title: Mod 3329 Shootout
+group: rtl
+order: 2
+period: December 2026
+stack: [SystemVerilog, Rust, SymbiYosys, LibreLane, SKY130]
+repo: https://github.com/HiteshPranav267/mod3329-shootout
+links:
+  - label: Live page
+    url: https://hiteshpranav267.github.io/mod3329-shootout/
+  - label: Manual (PDF)
+    url: https://github.com/HiteshPranav267/mod3329-shootout/blob/main/docs/Mod3329_Shootout_Manual.pdf
+scope_source: mod3329-shootout/README.md
+scope: "Modular reduction only, not a full ML-KEM core. Each layout was run once, and slow-corner slew violations remain in 14 of the 15. Side channels were not studied. Nothing was manufactured."
+metrics:
+  - value: "286 MHz"
+    label: "two-stage Barrett after place and route on SKY130, typical corner (152 MHz in the slow corner)"
+    source: mod3329-shootout/README.md
+  - value: "11,075,585"
+    label: "inputs run through each of the 15 RTL designs, which is every possible one"
+    source: mod3329-shootout/README.md
+sources: [mod3329-shootout/README.md]
+images:
+  - src: projects/mod3329-shootout.webp
+    caption: "The page after a duel. All four circuits find the same remainder, and Barrett is first."
+  - src: projects/mod3329-layout.webp
+    caption: "The two-stage Barrett design after place and route, 122 × 132 µm."
+docs:
+  - label: Design notes
+    file: notes.md
+  - label: Manual
+    file: Mod3329_Shootout_Manual.pdf
+---
+
+
+## Facts
+
+- Four ways to compute x mod 3329, the remainder that post-quantum key exchange (ML-KEM) needs after every multiplication, each with one, two and three pipeline stages.
+- All 15 designs were taken through synthesis and place and route with the same settings, with 0 DRC, 0 LVS and 0 hold errors.
+- The Barrett RTL is also formally proved for every input, with any gaps and resets. The best choice is Barrett with two stages: a third adds 2% speed for 2% more area.

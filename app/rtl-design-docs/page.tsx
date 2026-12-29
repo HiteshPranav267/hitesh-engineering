@@ -25,7 +25,7 @@ export default function RtlDesignDocsPage() {
                                 <span className="entry-title">{p.title}</span>
                             </div>
                             <p className="meta" style={{ margin: "0.3rem 0 0" }}>
-                                {DOCS.map((d, i) => (
+                                {(p.docs ?? DOCS).map((d, i) => (
                                     <span key={d.file}>
                                         {i > 0 && " · "}
                                         <a href={`${p.repo}/blob/main/docs/${d.file}`}>{d.label}</a>

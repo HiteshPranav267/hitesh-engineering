@@ -1,0 +1,38 @@
+---
+title: Metro Interlock
+group: rtl
+order: 1
+period: December 2026
+stack: [SystemVerilog, SymbiYosys, Verilator, Rust]
+repo: https://github.com/HiteshPranav267/metro-interlock
+links:
+  - label: Live page
+    url: https://hiteshpranav267.github.io/metro-interlock/
+  - label: Manual (PDF)
+    url: https://github.com/HiteshPranav267/metro-interlock/blob/main/docs/Metro_Interlock_Manual.pdf
+scope_source: metro-interlock/README.md
+scope: "One small fixed track layout, 7 flip-flops. The proof covers the RTL together with a train model, and assumes that trains stop at red and block detectors are right. No timing or area for a real chip. Does not follow a railway safety standard."
+metrics:
+  - value: "5 of 5"
+    label: "safety properties proved for any number of clock cycles, by k-induction and again with PDR"
+    source: metro-interlock/README.md
+  - value: "3 of 3"
+    label: "planted bugs caught, each of which lets two trains meet"
+    source: metro-interlock/README.md
+sources: [metro-interlock/README.md]
+images:
+  - src: projects/metro-interlock.webp
+    caption: "The page: you are the signaller. Set routes and see which ones the interlocking refuses."
+docs:
+  - label: Design notes
+    file: notes.md
+  - label: Manual
+    file: Metro_Interlock_Manual.pdf
+---
+
+
+## Facts
+
+- A railway interlocking: trains ask for routes, and it checks the track, moves the points and only then turns a signal green.
+- Proved with SymbiYosys, within the model: two trains are never let into the same track section, and points never move under a train.
+- Cover goals show that the design is also useful: 12 of 12 reached, so every route can be set and every compatible pair can run together.

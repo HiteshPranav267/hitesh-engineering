@@ -55,7 +55,7 @@ export interface ProjectImage {
 export interface Project {
     slug: string;
     title: string;
-    group: "rtl" | "ml" | "archive";
+    group: "rtl" | "tools" | "ml" | "archive";
     order: number;
     period?: string;
     stack: string[];
@@ -66,6 +66,7 @@ export interface Project {
     metrics: Metric[];
     sources: string[];
     images: ProjectImage[];
+    docs?: { label: string; file: string }[];
     body: string;
 }
 
@@ -105,6 +106,13 @@ export const getProfile = () => readYaml<Profile>("profile.yaml");
 export const getExperience = () => readYaml<{ entries: ExperienceEntry[] }>("experience.yaml").entries;
 export const getSkills = () => readYaml<{ groups: SkillGroup[] }>("skills.yaml").groups;
 export const getNotes = () => readYaml<{ subjects: NoteSubject[] }>("notes.yaml").subjects;
+
+export const GROUP_TITLES: Record<Project["group"], string> = {
+    rtl: "RTL design & verification",
+    tools: "Hardware tools",
+    ml: "ML & signals",
+    archive: "Archive",
+};
 
 export function getProjects(): Project[] {
     const dir = path.join(CONTENT, "projects");

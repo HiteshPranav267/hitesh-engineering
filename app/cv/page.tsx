@@ -32,7 +32,7 @@ export default function CvPage() {
     const experience = getExperience();
     const projects = getProjects();
     const rtl = projects.filter((x) => x.group === "rtl");
-    const other = projects.filter((x) => x.group === "ml");
+    const other = projects.filter((x) => x.group === "tools" || x.group === "ml");
     return (
         <main id="main" className="page">
             <div className={`cv ${cm.variable}`}>

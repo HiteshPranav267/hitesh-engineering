@@ -67,6 +67,7 @@ function Folder({ cls }: { cls: string }) {
 function Files({ projects, onOpen }: { projects: OsProject[]; onOpen: (t: string) => void }) {
     const groups: { key: OsProject["group"]; name: string; cls: string }[] = [
         { key: "rtl", name: "rtl", cls: "f-amber" },
+        { key: "tools", name: "tools", cls: "f-brick" },
         { key: "ml", name: "ml", cls: "f-teal" },
     ];
     return (

@@ -1,0 +1,38 @@
+---
+title: Mars to PQC
+group: rtl
+order: 4
+period: December 2026
+stack: [SystemVerilog, Rust, Verilator, SymbiYosys, SKY130]
+repo: https://github.com/HiteshPranav267/mars-to-pqc
+links:
+  - label: Live page
+    url: https://hiteshpranav267.github.io/mars-to-pqc/
+  - label: Manual (PDF)
+    url: https://github.com/HiteshPranav267/mars-to-pqc/blob/main/docs/Mars_to_PQC_Manual.pdf
+scope_source: mars-to-pqc/README.md
+scope: "One layer of HQC, with no Reed-Solomon code, no cryptography and no protection against timing attacks. The proofs cover only the small 8-bit code. No power numbers, and nothing was manufactured."
+metrics:
+  - value: "34×"
+    label: "the throughput for 10 times the area, parallel decoder against correlator"
+    source: mars-to-pqc/README.md
+  - value: "4,294,967,296"
+    label: "received words run through the parallel decoder, which is every possible one"
+    source: mars-to-pqc/README.md
+sources: [mars-to-pqc/README.md]
+images:
+  - src: projects/mars-to-pqc.webp
+    caption: "The page: a Mariner 9 photo with one bit in ten flipped, without the code and with it. Photo: NASA/JPL-Caltech."
+docs:
+  - label: Design notes
+    file: notes.md
+  - label: Manual
+    file: Mars_to_PQC_Manual.pdf
+---
+
+
+## Facts
+
+- One error-correcting code, from the Mariner 9 Mars probe (1971) to HQC, a post-quantum key exchange.
+- Three decoders for the 32-bit code, laid out on SKY130 and compared: a correlator, a single butterfly and a fully parallel one.
+- The fast algorithm lost. One butterfly is 4 times bigger than the plain correlator and 3 times slower, because it has to store 32 numbers.

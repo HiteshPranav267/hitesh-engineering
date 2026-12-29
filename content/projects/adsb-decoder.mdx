@@ -1,0 +1,38 @@
+---
+title: ADS-B Decoder
+group: rtl
+order: 5
+period: December 2026
+stack: [SystemVerilog, Rust, Verilator, Yosys, nextpnr]
+repo: https://github.com/HiteshPranav267/adsb-decoder
+links:
+  - label: Live page
+    url: https://hiteshpranav267.github.io/adsb-decoder/
+  - label: Manual (PDF)
+    url: https://github.com/HiteshPranav267/adsb-decoder/blob/main/docs/ADSB_Decoder_Manual.pdf
+scope_source: adsb-decoder/README.md
+scope: "Simulated signals only, with no radio and no FPGA board. Aircraft positions are not decoded. Size and speed are place-and-route estimates. Nothing is formally proved."
+metrics:
+  - value: "212 million"
+    label: "samples compared between the circuit and the Rust receiver, with no difference"
+    source: adsb-decoder/README.md
+  - value: "468"
+    label: "logic cells on a Lattice ECP5, at 92 to 95 MHz (it needs 8 MHz)"
+    source: adsb-decoder/README.md
+sources: [adsb-decoder/README.md]
+images:
+  - src: projects/adsb-decoder.webp
+    caption: "The page: you are the radio tower. Drag a plane away until its messages stop getting through."
+docs:
+  - label: Design notes
+    file: notes.md
+  - label: Manual
+    file: ADSB_Decoder_Manual.pdf
+---
+
+
+## Facts
+
+- A receiver for the messages aircraft broadcast on 1090 MHz: it finds the preamble, recovers 112 bits from noisy samples and checks the CRC.
+- Reception was measured with 10,000 random messages per noise level: 53.5% arrive at 6 dB and 99.5% at 9 dB.
+- Ten faults were planted in the circuit to test the comparison itself, and all ten were noticed.
